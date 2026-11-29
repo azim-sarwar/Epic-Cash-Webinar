@@ -928,8 +928,15 @@ summary::after{transition:transform .25s}
   // Calendar: repeating entry, first Tuesday monthly, pinned to New York time
   var RULE = 'RRULE:FREQ=MONTHLY;BYDAY=1TU;COUNT=' + SESSIONS; // first Tuesday of each month, for a year
   var desc = 'One-hour monthly live update on Epic Cash, hosted by Romain Daniellou and Jose Enrique Castellón, with Max Freeman, founder of Epic Cash, as guest: development, network and mining, ecosystem, live Q&A.' +
-             (joinOk ? ' Join: ' + JOIN_URL : ' Join link: see the event page.');
-  var utc = function (d) { return d.toISOString().replace(/[-:]|\.\d{3}/g, ''); };
+             (joinOk ? ' Join: ' + JOIN_URL : ' Join link: see the event page.') +
+             // Where the webinar is streamed. Keep the same as CHANNELS in api/calendar.js and email-service/Code.gs.
+             '\n\nWatch live on:' +
+             '\nYouTube: https://www.youtube.com/@EpicCashNetwork' +
+             '\nX: https://x.com/EpicCashNetwork' +
+             '\nFacebook: https://www.facebook.com/EpicCashNetwork' +
+             '\nInstagram: https://www.instagram.com/epic_cash_network/' +
+             '\nTikTok: https://www.tiktok.com/@epic_cash_network';
+  var utc =function (d) { return d.toISOString().replace(/[-:]|\.\d{3}/g, ''); };
 
   $('gcalBtn').href = 'https://calendar.google.com/calendar/render?action=TEMPLATE' +
     '&text=' + encodeURIComponent(TITLE) +

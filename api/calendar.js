@@ -11,8 +11,16 @@ var SESSIONS = 12;          // How many monthly sessions the invite covers.
 var TZ = 'America/New_York', START_HOUR = 10; // 10 = 10:00 AM New York time (24-hour clock)
 var TITLE = 'Epic Cash Monthly Webinar';
 var HOSTED_BY = 'hosted by Romain Daniellou and Jose Enrique Castellón, with Max Freeman, founder of Epic Cash, as guest';
+// Where the webinar is streamed. Listed in the calendar entry. Keep the same as in index.html and email-service/Code.gs.
+var CHANNELS = [
+  ['YouTube', 'https://www.youtube.com/@EpicCashNetwork'],
+  ['X', 'https://x.com/EpicCashNetwork'],
+  ['Facebook', 'https://www.facebook.com/EpicCashNetwork'],
+  ['Instagram', 'https://www.instagram.com/epic_cash_network/'],
+  ['TikTok', 'https://www.tiktok.com/@epic_cash_network']
+];
 
-var pad = function (n) { return (n < 10 ? '0' : '') + n; };
+var pad =function (n) { return (n < 10 ? '0' : '') + n; };
 
 // First Tuesday of a month at 10:00 AM New York time, as an exact moment (handles summer/winter clock changes).
 function session(y, m) {
@@ -44,6 +52,9 @@ function buildIcs(now) {
   var localStamp = function (s, h, min) { return '' + s.y + pad(s.m + 1) + pad(s.day) + 'T' + pad(h) + pad(min) + '00'; };
   var endH = START_HOUR + Math.floor(DURATION_MIN / 60), endM = DURATION_MIN % 60;
   var esc = function (t) { return t.replace(/([,;\\])/g, '\\$1'); };
+  // Each channel on its own line. "\n" written out is how a calendar file marks a new line.
+  var descLines = [desc, '', 'Watch live on:'].concat(CHANNELS.map(function (c) { return c[0] + ': ' + c[1]; }));
+  var descIcs = descLines.map(esc).join('\\n');
   return [
     'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Epic Cash Monthly Webinar//EN', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH',
     'BEGIN:VTIMEZONE', 'TZID:' + TZ,
@@ -52,13 +63,13 @@ function buildIcs(now) {
     'END:VTIMEZONE',
     'BEGIN:VEVENT',
     'UID:epic-cash-monthly-update@webinar',
-    'SEQUENCE:1', // version of the invite: raised when the time moved to 10:00 AM, so calendars that already hold it update it
+    'SEQUENCE:2', // version of the invite: raised when it changes (time moved to 10:00 AM, channel links added), so calendars that already hold it update it
     'DTSTAMP:' + utc(new Date(now)),
     'DTSTART;TZID=' + TZ + ':' + localStamp(next, START_HOUR, 0),
     'DTEND;TZID=' + TZ + ':' + localStamp(next, endH, endM),
     'RRULE:FREQ=MONTHLY;BYDAY=1TU;COUNT=' + SESSIONS, // first Tuesday of each month, for a year
     'SUMMARY:' + esc(TITLE),
-    'DESCRIPTION:' + esc(desc),
+    'DESCRIPTION:' + descIcs,
     'BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:' + esc(TITLE), 'TRIGGER:-PT30M', 'END:VALARM',
     'END:VEVENT', 'END:VCALENDAR'
   ].join('\r\n') + '\r\n';

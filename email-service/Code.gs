@@ -30,6 +30,15 @@ const TZ = 'America/New_York';
 const TITLE = 'Epic Cash Monthly Webinar';
 const START_HOUR = 10; // 10 = 10:00 AM New York time (24-hour clock). Keep the same as START_HOUR in index.html
 const HOSTS = 'Romain Daniellou and Jose Enrique Castellón, with Max Freeman, founder of Epic Cash, as guest';
+// Where the webinar is streamed. Listed in the email and in the calendar entry. Keep the same as in api/calendar.js and index.html.
+const CHANNELS = [
+  ['YouTube', 'https://www.youtube.com/@EpicCashNetwork'],
+  ['X', 'https://x.com/EpicCashNetwork'],
+  ['Facebook', 'https://www.facebook.com/EpicCashNetwork'],
+  ['Instagram', 'https://www.instagram.com/epic_cash_network/'],
+  ['TikTok', 'https://www.tiktok.com/@epic_cash_network']
+];
+function channelLines_() { return CHANNELS.map(function (c) { return c[0] + ': ' + c[1]; }); }
 
 /** The webinar page calls this with { "email": "..." }. */
 function doPost(e) {
@@ -150,6 +159,8 @@ function buildIcs_(next, now) {
   const endH = START_HOUR + Math.floor(CONFIG.DURATION_MIN / 60), endM = CONFIG.DURATION_MIN % 60;
   const desc = 'One-hour monthly live update on Epic Cash, hosted by ' + HOSTS +
     ': development, network and mining, ecosystem, live Q&A. ' + joinLine_();
+  // Each channel on its own line. "\n" written out is how a calendar file marks a new line.
+  const descIcs = [desc, '', 'Watch live on:'].concat(channelLines_()).map(icsText_).join('\\n');
   return [
     'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Epic Cash Monthly Webinar//EN', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH',
     'BEGIN:VTIMEZONE', 'TZID:' + TZ,
@@ -158,20 +169,21 @@ function buildIcs_(next, now) {
     'END:VTIMEZONE',
     'BEGIN:VEVENT',
     'UID:epic-cash-monthly-update@webinar',
-    'SEQUENCE:1', // version of the invite: raised when the time moved to 10:00 AM, so calendars that already hold it update it
+    'SEQUENCE:2', // version of the invite: raised when it changes (time moved to 10:00 AM, channel links added), so calendars that already hold it update it
     'DTSTAMP:' + utcStamp_(now),
     'DTSTART;TZID=' + TZ + ':' + local(START_HOUR, 0),
     'DTEND;TZID=' + TZ + ':' + local(endH, endM),
     rule,
     'SUMMARY:' + icsText_(TITLE),
-    'DESCRIPTION:' + icsText_(desc),
+    'DESCRIPTION:' + descIcs,
     'BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:' + icsText_(TITLE), 'TRIGGER:-PT30M', 'END:VALARM',
     'END:VEVENT', 'END:VCALENDAR'
   ].join('\r\n');
 }
 
 function googleCalendarLink_(next) {
-  const desc = 'One-hour monthly live update on Epic Cash, hosted by ' + HOSTS + '. ' + joinLine_();
+  const desc = 'One-hour monthly live update on Epic Cash, hosted by ' + HOSTS + '. ' + joinLine_() +
+    '\n\nWatch live on:\n' + channelLines_().join('\n');
   return 'https://calendar.google.com/calendar/render?action=TEMPLATE' +
     '&text=' + encodeURIComponent(TITLE) +
     '&dates=' + utcStamp_(next.start) + '/' + utcStamp_(next.end) +
@@ -205,6 +217,9 @@ function sendInvite_(email, now) {
     '',
     joinLine_(),
     '',
+    'WATCH LIVE ON',
+    channelLines_().join('\n'),
+    '',
     'For information only. Nothing in the sessions is financial advice.',
     unsub
   ].join('\n');
@@ -223,6 +238,8 @@ function sendInvite_(email, now) {
     '<p>' + (CONFIG.JOIN_URL ? 'Join link: ' + link(CONFIG.JOIN_URL, CONFIG.JOIN_URL)
             : CONFIG.PAGE_URL ? 'The join link is on ' + link(CONFIG.PAGE_URL, 'the webinar page') + '.'
             : 'The join link is published on the webinar page before each session.') + '</p>' +
+    '<h3 style="margin:20px 0 6px">Watch live on</h3><ul style="padding-left:20px;margin:0">' +
+    CHANNELS.map(function (c) { return '<li>' + c[0] + ': ' + link(c[1], c[1]) + '</li>'; }).join('') + '</ul>' +
     '<p style="font-size:13px;color:#666">For information only. Nothing in the sessions is financial advice.<br>' + unsub + '</p>' +
     '</div>';
 

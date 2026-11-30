@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Epic Cash Private Consulting | Understand, buy and store EPIC with Romain Daniellou</title>
+<meta name="description" content="One-to-one consulting with Romain Daniellou, host of the Epic Cash Monthly Webinar. Understand Epic Cash, buy it, and store it yourself in cold storage. Course and initial set-up: $5,000. Further consulting: $1,000 per hour.">
+<meta name="theme-color" content="#050505">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<!-- Security: the page loads nothing from other websites. connect-src allows the secure (https) address the enquiry form sends to. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src https:; base-uri 'none'; form-action 'none'">
+<meta property="og:title" content="Epic Cash Private Consulting with Romain Daniellou">
+<meta property="og:description" content="Understand Epic Cash, buy it, and store it yourself in cold storage. One-to-one, in plain language.">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/png" href="/assets/epic-coin.png">
+<style>
+/* Same colours, fonts, spacing and timings as the webinar page, so the two read as one site. */
+:root{
+  --bg:#050505; --panel:#111110; --panel-2:#171715; --line:#2a2823;
+  --text:#f1efe9; --muted:#aaa69b;
+  --gold:#f6d471; --gold-deep:#c98a3e;
+  --grad:linear-gradient(135deg,#f6d471 0%,#e4bc38 45%,#c98a3e 100%);
+  --radius:16px; --max:1120px;
+  --ease:cubic-bezier(.2,.7,.2,1);
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);
+  font-family:"Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+  font-size:17px;line-height:1.6}
+a{color:var(--gold)}
+a:hover{color:#fff}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:6px}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 20px}
+.skip{position:absolute;left:-9999px}
+.skip:focus{left:16px;top:16px;background:var(--gold);color:#000;padding:10px 14px;border-radius:8px;z-index:10}
+
+h1,h2,h3{line-height:1.15;margin:0 0 .5em;letter-spacing:-.01em;text-wrap:balance}
+h1{font-size:clamp(2.1rem,5.2vw,3.7rem);font-weight:800}
+h2{font-size:clamp(1.6rem,3.4vw,2.3rem);font-weight:750}
+h3{font-size:1.15rem;font-weight:700}
+p{margin:0 0 1em}
+.gold{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.eyebrow{display:inline-block;font-size:.8rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-bottom:14px}
+.muted{color:var(--muted)}
+.small{font-size:.88rem}
+
+/* Header */
+header{position:sticky;top:0;z-index:5;background:rgba(5,5,5,.86);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px}
+/* The official logo file, shown through two windows (emblem, lettering) so only the emblem moves. Nothing in the artwork is edited. */
+.brand{display:flex;align-items:center;gap:0;text-decoration:none;perspective:420px;--lh:46px;--lw:calc(var(--lh) * 2.503)}
+.logo-mark,.logo-text{flex:none;display:block;height:var(--lh);background:url(/assets/epic-cash-logo.webp) 0 0/var(--lw) var(--lh) no-repeat}
+.logo-mark{width:calc(var(--lw) * .37);transform-origin:43.8% 50%;animation:logo-sway 5s ease-in-out infinite}
+.logo-text{width:calc(var(--lw) * .63);background-position:calc(var(--lw) * -.37) 0}
+.brand:hover .logo-mark{animation:logo-spin .9s cubic-bezier(.3,.8,.3,1)}
+@keyframes logo-sway{0%,100%{transform:translateY(0) rotateY(-24deg)}50%{transform:translateY(-2px) rotateY(24deg)}}
+@keyframes logo-spin{from{transform:rotateY(0)}to{transform:rotateY(360deg)}}
+.tag{margin-left:12px;padding-left:12px;border-left:1px solid #3a352a;color:var(--muted);font-size:.7rem;font-weight:700;letter-spacing:.24em;text-transform:uppercase}
+.bar .btn{white-space:nowrap;flex:none}
+
+.nav{display:flex;gap:2px;margin-left:auto}
+.nav a{position:relative;color:var(--muted);text-decoration:none;font-size:.92rem;font-weight:600;padding:8px 12px;border-radius:999px;white-space:nowrap;transition:color .2s,background .2s}
+.nav a:hover{color:#fff;background:rgba(255,255,255,.07)}
+.nav-toggle{display:none;place-items:center;flex:none;width:42px;height:42px;border-radius:12px;border:1px solid #4a463c;background:transparent;color:var(--text);cursor:pointer}
+.nav-toggle[aria-expanded=true]{border-color:var(--gold);color:var(--gold)}
+@media (max-width:900px){
+  .nav{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;gap:0;margin:0;padding:6px 20px 14px;background:rgba(8,8,7,.98);border-bottom:1px solid var(--line);box-shadow:0 24px 40px rgba(0,0,0,.6)}
+  .js .nav.open{display:flex;animation:rise .25s ease backwards}
+  .nav a{padding:14px 4px;font-size:1.02rem;border-radius:0;border-bottom:1px solid var(--line)}
+  .nav a:last-child{border-bottom:0}
+  .js .nav-toggle{display:grid}
+  .bar .btn{margin-left:auto}
+}
+
+/* Buttons */
+.btn{position:relative;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:12px 22px;border-radius:999px;border:1px solid transparent;
+  font:inherit;font-weight:700;text-decoration:none;cursor:pointer;transition:transform .15s ease,box-shadow .15s ease,background .15s ease}
+.btn:active{filter:brightness(.92)}
+.btn-primary{background:var(--grad);color:#120d02;box-shadow:0 8px 28px rgba(201,138,62,.28)}
+.btn-primary:hover{color:#120d02;transform:translateY(-1px);box-shadow:0 12px 34px rgba(201,138,62,.4)}
+.btn-primary::after{content:"";position:absolute;top:0;bottom:0;left:0;width:34%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent);transform:translateX(-120%) skewX(-20deg);pointer-events:none}
+.btn-primary:hover::after{animation:sweep 1.1s ease}
+.btn-ghost{background:transparent;color:var(--text);border-color:#4a463c}
+.btn-ghost:hover{border-color:var(--gold);color:var(--gold)}
+.btn-sm{min-height:40px;padding:8px 16px;font-size:.92rem}
+.btn[disabled]{opacity:.6;cursor:wait}
+[id]{scroll-margin-top:calc(var(--hh,65px) + 20px)}
+
+/* Sections and cards */
+section{padding:72px 0}
+.alt{background:rgba(12,12,11,.8);border-block:1px solid var(--line)}
+.head{max-width:42em;margin-bottom:36px}
+.card{position:relative;background:linear-gradient(180deg,var(--panel-2),var(--panel));border:1px solid var(--line);border-radius:var(--radius);padding:26px;transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease}
+.card::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .3s;
+  background:radial-gradient(320px circle at var(--mx,50%) var(--my,50%),rgba(246,212,113,.13),transparent 65%)}
+.card:hover::after{opacity:1}
+.card p{color:var(--muted)}
+.card p:last-child{margin-bottom:0}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
+.icon{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:rgba(246,212,113,.1);border:1px solid rgba(246,212,113,.28);margin-bottom:16px;transition:transform .3s cubic-bezier(.3,1.6,.5,1),background .3s}
+.icon svg{width:22px;height:22px;stroke:var(--gold);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.card:hover .icon{transform:scale(1.12) rotate(-6deg);background:rgba(246,212,113,.2)}
+.ticks{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.ticks li{position:relative;padding-left:26px;color:var(--muted)}
+.ticks li::before{content:"";position:absolute;left:2px;top:.5em;width:12px;height:7px;border-left:2px solid var(--gold);border-bottom:2px solid var(--gold);transform:rotate(-45deg)}
+
+/* ---------- Hero ---------- */
+.hero{position:relative;overflow:hidden;padding:64px 0 72px}
+.hero::before{content:"";position:absolute;inset:-30% -10% auto auto;width:720px;height:720px;border-radius:50%;
+  background:radial-gradient(closest-side,rgba(228,188,56,.20),rgba(201,138,62,.06) 55%,transparent 72%);pointer-events:none;animation:drift 14s ease-in-out infinite}
+.hero::after{content:"";position:absolute;left:-180px;bottom:-260px;width:560px;height:560px;border-radius:50%;pointer-events:none;
+  background:radial-gradient(closest-side,rgba(201,138,62,.16),transparent 70%);animation:drift 18s ease-in-out infinite reverse}
+.hero-grid{position:relative;z-index:1;display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center}
+.hero-grid>div:first-child>*{animation:rise .8s var(--ease) backwards}
+.hero-grid>div:first-child>:nth-child(2){animation-delay:.08s}
+.hero-grid>div:first-child>:nth-child(3){animation-delay:.18s}
+.hero-grid>div:first-child>:nth-child(4){animation-delay:.28s}
+.hero-grid>div:first-child>:nth-child(5){animation-delay:.38s}
+.hero h1 .gold{background-image:linear-gradient(100deg,#c98a3e 0%,#f6d471 25%,#fff6d6 50%,#f6d471 75%,#c98a3e 100%);background-size:200% 100%;animation:shimmer 5s linear infinite}
+.lede{font-size:1.2rem;color:#d9d5ca;max-width:34em}
+.when{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 28px;padding:0;list-style:none}
+.when li{border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:8px 14px;font-size:.93rem}
+.when b{color:var(--gold)}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px}
+
+/* The vault: a square safe seen slightly from the side. Its round door unlocks and swings open once,
+   and the Epic coin comes forward and floats. Light comes from the top left, as on the rest of the site. */
+.vault{justify-self:center;width:min(340px,78vw);aspect-ratio:1;perspective:1100px;animation:rise .9s var(--ease) .3s backwards}
+.vault-box{position:relative;width:100%;height:100%;transform-style:preserve-3d;transform:rotateY(16deg) rotateX(5deg)}
+.vault-frame{position:absolute;inset:0;border-radius:26px;background:linear-gradient(145deg,#2b2922,#12110f 55%,#0a0a09);border:1px solid #5a4a25;
+  box-shadow:0 40px 80px rgba(0,0,0,.7),inset 0 1px 0 rgba(246,212,113,.25),inset 0 0 0 10px #14130f,inset 0 0 0 11px #3a321c}
+.vault-in{position:absolute;inset:11%;border-radius:50%;background:radial-gradient(circle at 50% 45%,#5a4311 0%,#231a07 45%,#060504 78%);box-shadow:inset 0 0 40px #000,inset 0 0 0 2px #3a321c}
+.vault-coin{position:absolute;inset:27%;transform:translateZ(8px) scale(.82);animation:coin-out 1.5s var(--ease) 2.5s forwards;filter:drop-shadow(0 14px 22px rgba(0,0,0,.6)) drop-shadow(0 0 16px rgba(201,138,62,.5))}
+.vault-coin img{display:block;width:100%;height:100%;object-fit:contain;animation:floaty 5.5s ease-in-out 4s infinite}
+.vault-door{position:absolute;inset:8%;border-radius:50%;transform-style:preserve-3d;transform-origin:100% 50%;animation:door-open 1.9s cubic-bezier(.5,0,.2,1) 1.5s forwards}
+.vault-door b{position:absolute;inset:0;border-radius:50%;display:block}
+.door-front{background:conic-gradient(from 210deg,#3d3a31,#16150f 18%,#4a4638 34%,#1b1a15 52%,#3a372d 70%,#121110 86%,#3d3a31);border:2px solid #6b5a2c;
+  box-shadow:inset 0 0 0 12px rgba(0,0,0,.35),inset 0 0 0 13px rgba(246,212,113,.35),inset 0 2px 0 rgba(255,255,255,.12)}
+.door-back{transform:translateZ(-18px);background:radial-gradient(circle,#1d1b15 0 52%,#0d0c0a 53%);border:2px solid #6b5a2c;box-shadow:inset 0 0 0 14px #14130f,inset 0 0 0 15px rgba(246,212,113,.3)}
+.wheel{position:absolute;inset:30%;border-radius:50%;border:5px solid transparent;background:linear-gradient(#17160f,#17160f) padding-box,var(--grad) border-box;transform:translateZ(14px);animation:wheel-turn 1.3s cubic-bezier(.5,0,.3,1) .3s both;box-shadow:0 8px 18px rgba(0,0,0,.6)}
+.wheel i{position:absolute;left:50%;top:50%;width:92%;height:5px;margin:-2.5px 0 0 -46%;border-radius:3px;background:var(--grad)}
+.wheel i:nth-child(2){transform:rotate(60deg)}
+.wheel i:nth-child(3){transform:rotate(120deg)}
+.wheel::after{content:"";position:absolute;inset:36%;border-radius:50%;background:var(--grad);box-shadow:0 0 0 3px #17160f}
+.rivet{position:absolute;width:10px;height:10px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#f6d471,#7a5a1e);box-shadow:0 1px 2px #000}
+.rivet:nth-of-type(1){left:14px;top:14px}.rivet:nth-of-type(2){right:14px;top:14px}.rivet:nth-of-type(3){left:14px;bottom:14px}.rivet:nth-of-type(4){right:14px;bottom:14px}
+@keyframes wheel-turn{from{transform:translateZ(14px) rotate(0)}to{transform:translateZ(14px) rotate(-300deg)}}
+@keyframes door-open{to{transform:rotateY(104deg)}}
+@keyframes coin-out{to{transform:translateZ(110px) scale(1.12)}}
+@keyframes floaty{0%,100%{transform:translateY(0) rotateY(-32deg) rotate(-8deg)}50%{transform:translateY(-12px) rotateY(32deg) rotate(6deg)}}
+
+/* ---------- The path: three stations joined by a gold line that draws itself ---------- */
+.path{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:18px;counter-reset:st}
+.path::before,.path::after{content:"";position:absolute;left:8%;right:8%;top:19px;height:2px;border-radius:2px}
+.path::before{background:var(--line)}
+.path::after{background:var(--grad);transform-origin:0 50%;transition:transform 1.8s var(--ease) .2s}
+.station{position:relative;padding-top:58px;counter-increment:st}
+.station::before{content:counter(st);position:absolute;left:50%;top:0;z-index:1;width:40px;height:40px;margin-left:-20px;border-radius:50%;display:grid;place-items:center;font-weight:800;color:#120d02;background:var(--grad);box-shadow:0 0 0 6px var(--bg);transition:transform .5s cubic-bezier(.3,1.6,.5,1),filter .5s}
+.station:nth-child(1)::before{transition-delay:.2s}.station:nth-child(2)::before{transition-delay:.95s}.station:nth-child(3)::before{transition-delay:1.7s}
+.station .card{height:100%;transition:opacity .6s ease,transform .7s var(--ease),border-color .25s}
+.station:nth-child(1) .card{transition-delay:.3s}.station:nth-child(2) .card{transition-delay:1.05s}.station:nth-child(3) .card{transition-delay:1.8s}
+.js .path:not(.in)::after{transform:scaleX(0);transition:none}
+.js .path:not(.in) .station::before{transform:scale(.3);filter:grayscale(1) brightness(.5);transition:none}
+.js .path:not(.in) .station .card{opacity:0;transform:translateY(26px);transition:none}
+.station h3{font-size:1.3rem}
+.station .card:hover{border-color:#5a4a25}
+
+/* ---------- Cold storage diagram: a 3D scene seen from above and to the side ---------- */
+.cold-grid{display:grid;grid-template-columns:.95fr 1.05fr;gap:48px;align-items:center}
+.scene-box{position:relative;height:400px;perspective:1400px;perspective-origin:50% 30%}
+.scene{position:absolute;left:40%;top:60%;width:0;height:0;transform-style:preserve-3d;transform:scale(1.12) rotateX(58deg) rotateZ(-38deg)}
+.scene *{position:absolute;transform-style:preserve-3d}
+/* the internet: a lit floor of connected points */
+.net{left:-150px;top:-150px;width:300px;height:300px;border-radius:22px;border:1px solid #5a4a25;
+  background:radial-gradient(circle,rgba(246,212,113,.85) 1.6px,transparent 2.4px) 0 0/50px 50px,
+    linear-gradient(rgba(201,138,62,.28) 1px,transparent 1px) 0 24px/50px 50px,linear-gradient(90deg,rgba(201,138,62,.28) 1px,transparent 1px) 24px 0/50px 50px,#0d0c0a;
+  box-shadow:0 0 60px rgba(201,138,62,.25);transition:filter 1.2s ease 1.6s,box-shadow 1.2s ease 1.6s}
+.net-tag{font-size:13px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;white-space:nowrap}
+.net-tag{left:14px;bottom:10px;color:var(--gold)}
+.ping{left:50%;top:50%;width:90px;height:90px;margin:-45px;border-radius:50%;border:2px solid var(--gold);opacity:0;animation:ping 2.4s ease-out infinite}
+.ping+.ping{animation-delay:1.2s}
+@keyframes ping{0%{transform:scale(.3);opacity:.9}100%{transform:scale(2.4);opacity:0}}
+/* the link between the device and the internet: two crossed upright strips, so it is visible from any side */
+.link{left:-2px;top:0;width:4px;height:60px;transform-origin:50% 0;transform:rotateX(-90deg);background:linear-gradient(var(--gold),rgba(246,212,113,.2));transition:opacity .5s ease 1.2s,transform .5s ease 1.2s}
+.link.x{transform:rotateX(-90deg) rotateY(90deg)}
+/* the device holding the wallet: a slab with a real thickness (front, back and a rim between them) */
+.dev{left:-55px;top:-85px;width:110px;height:170px;transform:translateZ(60px);transition:transform 1.6s var(--ease) 1.5s}
+.dev b{inset:0;border-radius:16px;display:block}
+.dev-top{background:linear-gradient(160deg,#2a2822,#0f0e0c);border:2px solid var(--gold-deep);box-shadow:inset 0 0 0 5px #0b0b0a,inset 0 0 30px rgba(246,212,113,.18);display:grid!important;place-items:center}
+.dev-top svg{position:static;width:46px;height:46px;stroke:var(--gold);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.dev-mid{transform:translateZ(-6px);background:#7a5a1e}
+.dev-bot{transform:translateZ(-12px);background:#0a0a09;border:2px solid #3a321c;box-shadow:0 0 40px 10px rgba(0,0,0,.55)}
+/* flat labels laid over the scene, so they always face the reader */
+.lab{position:absolute;z-index:2;padding:5px 12px;border-radius:999px;border:1px solid var(--line);background:rgba(11,11,10,.9);font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;white-space:nowrap;opacity:0;transform:translateY(8px);transition:opacity .6s ease,transform .6s var(--ease)}
+.lab-off{left:6%;top:8%;color:#8fd694;border-color:#2f5a33;transition-delay:2.6s}
+.lab-safe{right:2%;bottom:10%;color:var(--gold);border-color:#5a4a25;transition-delay:4.4s}
+.scene-box.in .lab{opacity:1;transform:none}
+/* the safe and the recovery phrase card that slides into it */
+.safe{left:190px;top:-20px;width:120px;height:120px;border-radius:14px;background:#0d0c0a;border:1px solid #5a4a25}
+.safe b{inset:0;border-radius:14px;display:block}
+.safe-lid{transform:translateZ(46px);background:linear-gradient(150deg,#2b2922,#12110f);border:2px solid #6b5a2c;box-shadow:inset 0 0 0 8px rgba(0,0,0,.35)}
+.safe-lid::after{content:"";position:absolute;left:50%;top:50%;width:34px;height:34px;margin:-17px;border-radius:50%;border:4px solid var(--gold-deep)}
+.safe-w1{height:46px!important;inset:auto 0 0 0!important;transform-origin:50% 100%;transform:rotateX(-90deg);border-radius:0!important;background:#1a1814;border:1px solid #3a321c}
+.safe-w2{width:46px!important;inset:0 auto 0 0!important;transform-origin:0 50%;transform:rotateY(-90deg);border-radius:0!important;background:#121110;border:1px solid #3a321c}
+.seed{left:-40px;top:140px;width:96px;height:62px;border-radius:8px;background:#efe9da;border:1px solid #cfc8b6;transform:translateZ(22px);
+  background-image:repeating-linear-gradient(#efe9da 0 8px,transparent 8px 14px),repeating-linear-gradient(90deg,#8a8473 0 22px,transparent 22px 30px);background-origin:content-box;background-clip:padding-box,content-box;padding:10px 8px;
+  box-shadow:0 0 20px rgba(0,0,0,.5);transition:transform 1.5s var(--ease) 3s,opacity .5s ease 4.2s}
+.scene-box.in .link{opacity:0;transform:rotateX(-90deg) scaleY(.1)}
+.scene-box.in .link.x{transform:rotateX(-90deg) rotateY(90deg) scaleY(.1)}
+.scene-box.in .dev{transform:translateZ(190px)}
+.scene-box.in .net{filter:saturate(.35) brightness(.6);box-shadow:none}
+.scene-box.in .ping{animation:none}
+.scene-box.in .seed{transform:translate3d(242px,-130px,22px);opacity:0}
+.cold-steps{list-style:none;margin:22px 0 0;padding:0;display:grid;gap:14px;counter-reset:c}
+.cold-steps li{counter-increment:c;position:relative;padding-left:50px}
+.cold-steps li::before{content:counter(c);position:absolute;left:0;top:2px;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:800;color:#120d02;background:var(--grad)}
+.cold-steps p{margin:0;color:var(--muted)}
+.note{margin-top:22px;padding:16px 18px;border-radius:12px;border:1px solid #5a4a25;background:linear-gradient(120deg,rgba(246,212,113,.08),rgba(246,212,113,0) 60%);color:#d9d5ca;font-size:.95rem}
+
+/* ---------- Why Romain ---------- */
+.why-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:18px;align-items:start}
+.avatar{display:block;width:132px;height:132px;border-radius:50%;object-fit:cover;background:#1c1b18;border:2px solid var(--gold-deep);box-shadow:0 0 0 5px rgba(246,212,113,.14),0 12px 30px rgba(201,138,62,.3);margin-bottom:18px}
+.role{color:var(--gold);font-weight:700;font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;margin:0 0 .8em}
+.card p.role{color:var(--gold)}
+.pros{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.pros .card{padding:22px}
+.pros .card:hover{transform:translateY(-5px);border-color:#5a4a25;box-shadow:0 22px 50px rgba(0,0,0,.55)}
+.pros h3{font-size:1.05rem}
+.pros p{font-size:.95rem}
+
+/* ---------- Prices ---------- */
+.prices{display:grid;grid-template-columns:1.25fr 1fr;gap:18px;align-items:stretch}
+.price{font-size:clamp(2.6rem,6vw,3.8rem);font-weight:800;line-height:1;font-variant-numeric:tabular-nums;margin:6px 0 4px}
+.price small{font-size:1rem;font-weight:600;color:var(--muted);-webkit-text-fill-color:var(--muted);margin-left:6px}
+.main-price{border-color:#5a4a25;box-shadow:0 30px 80px rgba(0,0,0,.6),inset 0 1px 0 rgba(246,212,113,.18)}
+.prices .card{display:flex;flex-direction:column}
+.prices .btn{margin-top:auto;align-self:flex-start}
+.prices .ticks{margin:16px 0 24px}
+
+/* ---------- Promise ---------- */
+.promise{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+
+/* ---------- Form ---------- */
+form{display:grid;gap:12px;margin-top:14px}
+label{font-weight:600}
+input[type=email],input[type=text],select,textarea{width:100%;min-height:50px;padding:12px 16px;border-radius:12px;border:1px solid #4a463c;background:#0b0b0a;color:var(--text);font:inherit;font-size:16px}
+textarea{min-height:130px;resize:vertical}
+input:focus,select:focus,textarea:focus{border-color:var(--gold)}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.msg{min-height:1.5em;margin:0;font-weight:600}
+.msg.ok{color:#8fd694}.msg.err{color:#ff8f86}.msg.info{color:var(--gold)}
+.steps{counter-reset:s;list-style:none;margin:24px 0 0;padding:0;display:grid;gap:18px}
+.steps li{counter-increment:s;position:relative;padding-left:54px}
+.steps li::before{content:counter(s);position:absolute;left:0;top:0;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-weight:800;color:#120d02;background:var(--grad)}
+.steps p{color:var(--muted);margin:0}
+
+/* FAQ */
+.faq{max-width:820px}
+details{border:1px solid var(--line);border-radius:12px;background:var(--panel);padding:0 18px;transition:border-color .2s}
+details+details{margin-top:10px}
+details:hover,details[open]{border-color:#5a4a25}
+summary{cursor:pointer;font-weight:700;padding:16px 28px 16px 0;list-style:none;position:relative}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";position:absolute;right:0;top:50%;transform:translateY(-50%);color:var(--gold);font-size:1.4rem;font-weight:400}
+details[open] summary::after{content:"\2212"}
+details p{color:var(--muted)}
+details[open] p{animation:rise .35s ease backwards}
+
+footer{position:relative;z-index:1;border-top:1px solid var(--line);padding:40px 0 56px;color:var(--muted);font-size:.9rem}
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px;margin-bottom:22px}
+.links{display:flex;flex-wrap:wrap;gap:8px 20px;list-style:none;margin:0;padding:0}
+
+/* ---------- Shared motion (same names and timings as the webinar page) ---------- */
+@keyframes rise{from{opacity:0;transform:translateY(26px)}}
+@keyframes shimmer{to{background-position:-200% 0}}
+@keyframes drift{50%{transform:translate(-60px,40px) scale(1.12)}}
+@keyframes sweep{0%{transform:translateX(-120%) skewX(-20deg)}60%,100%{transform:translateX(320%) skewX(-20deg)}}
+.progress{position:fixed;inset:0 0 auto 0;height:3px;z-index:20;background:var(--grad);transform:scaleX(0);transform-origin:0 50%;pointer-events:none}
+.bgfx{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.hx{position:absolute;fill:none;stroke:var(--gold-deep);stroke-width:.6;opacity:.2}
+.hx1{width:520px;left:-170px;top:58%;translate:0 calc(var(--sy,0) * -.2px);rotate:calc(var(--sy,0) * .03deg)}
+.hx2{width:300px;right:-90px;top:125%;translate:0 calc(var(--sy,0) * -.5px);rotate:calc(var(--sy,0) * -.06deg)}
+.hx3{width:150px;left:56%;top:215%;stroke-width:1;translate:0 calc(var(--sy,0) * -.75px);rotate:calc(var(--sy,0) * .1deg)}
+.hx4{width:380px;left:-120px;top:330%;translate:0 calc(var(--sy,0) * -.9px);rotate:calc(var(--sy,0) * -.04deg)}
+main{position:relative;z-index:1;overflow-x:clip}
+/* Blocks rise in when they reach the screen (only when the script runs, so nothing is ever hidden without it) */
+.js .reveal{transition:opacity .65s ease,transform .75s var(--ease);transition-delay:var(--d,0s)}
+.js .reveal:not(.in){opacity:0;transform:translateY(36px)}
+.js .reveal.done{transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease;transition-delay:0s}
+
+@media (max-width:900px){
+  .hero-grid,.grid-2,.cold-grid,.why-grid,.prices{grid-template-columns:1fr}
+  .hero{padding:40px 0 56px}
+  section{padding:56px 0}
+  .vault{width:min(250px,64vw);margin-top:8px}
+  /* the path turns upright: the line runs down the left side */
+  .path{grid-template-columns:1fr;gap:22px}
+  .path::before,.path::after{left:19px;right:auto;top:20px;bottom:20px;width:2px;height:auto}
+  .path::after{transform-origin:50% 0}
+  .js .path:not(.in)::after{transform:scaleY(0)}
+  .station{padding:0 0 0 58px}
+  .station::before{left:0;margin-left:0}
+  .scene-box{height:340px}
+  .scene{transform:scale(.8) rotateX(58deg) rotateZ(-38deg);left:42%}
+}
+@media (max-width:620px){
+  body{font-size:16px}
+  .pros,.promise{grid-template-columns:1fr}
+  .cta-row .btn{width:100%}
+  .tag{display:none}
+  .brand{--lh:38px}
+  .bar{gap:10px}
+  .bar .btn-sm{padding:8px 13px;font-size:.86rem}
+  .scene-box{height:300px}
+  .scene{transform:scale(.66) rotateX(58deg) rotateZ(-38deg);left:40%}
+}
+/* Visitors who ask for less motion get the finished pictures, standing still */
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .js .reveal{opacity:1!important;transform:none!important}
+  .vault-door{transform:rotateY(104deg)}
+  .vault-coin{transform:translateZ(110px) scale(1.12)}
+  .ping{display:none}
+}
+@media print{.js .reveal{opacity:1!important;transform:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="progress" id="progress" aria-hidden="true"></div>
+<div class="bgfx" id="bgfx" aria-hidden="true">
+  <svg class="hx hx1" viewBox="0 0 100 100"><path d="M50 3 91 26.500v47L50 97 9 73.500v-47z"/></svg>
+  <svg class="hx hx2" viewBox="0 0 100 100"><path d="M50 3 91 26.500v47L50 97 9 73.500v-47z"/></svg>
+  <svg class="hx hx3" viewBox="0 0 100 100"><path d="M50 3 91 26.500v47L50 97 9 73.500v-47z"/></svg>
+  <svg class="hx hx4" viewBox="0 0 100 100"><path d="M50 3 91 26.500v47L50 97 9 73.500v-47z"/></svg>
+</div>
+
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="#top" aria-label="Epic Cash private consulting, back to top">
+      <span class="logo-mark" aria-hidden="true"></span><span class="logo-text" aria-hidden="true"></span><span class="tag" aria-hidden="true">Consulting</span>
+    </a>
+    <nav class="nav" id="nav" aria-label="Sections">
+      <a href="#programme">The programme</a>
+      <a href="#cold">Cold storage</a>
+      <a href="#why">Why Romain</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <a class="btn btn-primary btn-sm" href="#book">Book a consultation</a>
+    <button class="nav-toggle" id="navToggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav">
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+<div id="top"></div>
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow">Private consulting &middot; one-to-one</span>
+      <h1>Understand, buy and safely store <span class="gold">Epic Cash</span>, with a guide beside you</h1>
+      <p class="lede">A private programme with Romain Daniellou, host of the Epic Cash Monthly Webinar. He takes you from your first question to holding your own EPIC in cold storage, in plain language and at your pace.</p>
+      <ul class="when" aria-label="At a glance">
+        <li><b>Format</b> &nbsp;Private, one-to-one</li>
+        <li><b>Course + initial set-up</b> &nbsp;$5,000</li>
+        <li><b>Further consulting</b> &nbsp;$1,000 per hour</li>
+      </ul>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="#book">Book a consultation <span aria-hidden="true">&darr;</span></a>
+        <a class="btn btn-ghost" href="#programme">See the programme</a>
+      </div>
+    </div>
+
+    <!-- Decoration only: a vault whose door opens once and lets the Epic coin come forward -->
+    <div class="vault" aria-hidden="true">
+      <div class="vault-box">
+        <div class="vault-frame"><span class="rivet"></span><span class="rivet"></span><span class="rivet"></span><span class="rivet"></span></div>
+        <div class="vault-in"></div>
+        <div class="vault-coin"><img src="/assets/epic-coin.png" alt="" width="623" height="609"></div>
+        <div class="vault-door">
+          <b class="door-back"></b><b class="door-front"></b>
+          <span class="wheel"><i></i><i></i><i></i></span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="programme" class="alt">
+  <div class="wrap">
+    <div class="head reveal">
+      <span class="eyebrow">The programme</span>
+      <h2>One path, three stages, nothing left to guess</h2>
+      <p class="muted">The course and your initial set-up cover all three stages. You finish with EPIC in a wallet that only you control, and you know how to look after it.</p>
+    </div>
+    <div class="path" id="path">
+      <div class="station">
+        <article class="card">
+          <div class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a6 6 0 0 0-3.500 10.900V16h7v-2.100A6 6 0 0 0 12 3zM9.500 19h5M10.500 21.500h3"/></svg></div>
+          <h3>Understand</h3>
+          <p>What Epic Cash is and why people hold it, without jargon.</p>
+          <ul class="ticks">
+            <li>How it works, and what makes it private</li>
+            <li>Its fixed supply of 21 million coins</li>
+            <li>How it compares with Bitcoin</li>
+            <li>The risks, said plainly</li>
+          </ul>
+        </article>
+      </div>
+      <div class="station">
+        <article class="card">
+          <div class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12h8M13 8.500 16.500 12 13 15.500"/></svg></div>
+          <h3>Buy</h3>
+          <p>Your first purchase, made by you, with Romain guiding each step.</p>
+          <ul class="ticks">
+            <li>Where EPIC can be bought today</li>
+            <li>Opening and securing your account</li>
+            <li>Placing the order and checking it</li>
+            <li>The mistakes and scams to avoid</li>
+          </ul>
+        </article>
+      </div>
+      <div class="station">
+        <article class="card">
+          <div class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.500" width="14" height="10" rx="2"/><path d="M8 10.500V8a4 4 0 0 1 8 0v2.500M12 14.500v2.500"/></svg></div>
+          <h3>Store</h3>
+          <p>Your EPIC moved off the exchange into your own cold storage.</p>
+          <ul class="ticks">
+            <li>Setting up an official Epic Cash wallet</li>
+            <li>Writing down and testing your backup</li>
+            <li>A small test transfer before the full one</li>
+            <li>Keeping it safe for years, and for your heirs</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="cold">
+  <div class="wrap cold-grid">
+    <!-- Decoration only: the three steps are written out in the list beside it -->
+    <div class="scene-box" id="scene" aria-hidden="true">
+      <div class="scene">
+        <div class="net"><span class="ping"></span><span class="ping"></span><span class="net-tag">Internet</span></div>
+        <div class="safe"><b class="safe-w1"></b><b class="safe-w2"></b><b class="safe-lid"></b></div>
+        <div class="seed"></div>
+        <div class="link"></div><div class="link x"></div>
+        <div class="dev">
+          <b class="dev-bot"></b><b class="dev-mid"></b>
+          <b class="dev-top"><svg viewBox="0 0 24 24"><rect x="5" y="10.500" width="14" height="10" rx="2"/><path d="M8 10.500V8a4 4 0 0 1 8 0v2.500M12 14.500v2.500"/></svg></b>
+        </div>
+      </div>
+      <span class="lab lab-off">Device offline</span>
+      <span class="lab lab-safe">Backup locked away</span>
+    </div>
+    <div class="reveal">
+      <span class="eyebrow">Cold storage, explained</span>
+      <h2>"Cold" simply means your keys are kept off the internet</h2>
+      <p class="muted">Coins left on an exchange are held by the exchange. In cold storage they are held by you, on a device that stays offline, where online thieves cannot reach them.</p>
+      <ol class="cold-steps">
+        <li><h3>A wallet is created on your device</h3><p>An official Epic Cash wallet, set up by you. Its keys never leave the device.</p></li>
+        <li><h3>The device is taken offline</h3><p>Disconnected and put away, it can no longer be reached from the internet.</p></li>
+        <li><h3>The recovery phrase is stored separately</h3><p>The words that restore your wallet are written down and kept somewhere safe, never typed into a website or photographed.</p></li>
+      </ol>
+      <p class="note">Epic Cash is stored with its own official wallets rather than the hardware devices sold for other coins. Romain shows you the right set-up for your situation, and checks with you that your backup really restores the wallet.</p>
+    </div>
+  </div>
+</section>
+
+<section id="why" class="alt">
+  <div class="wrap">
+    <div class="head reveal">
+      <span class="eyebrow">Why work with Romain</span>
+      <h2>Someone who lives in this subject, sitting on your side of the table</h2>
+    </div>
+    <div class="why-grid">
+      <article class="card reveal">
+        <img class="avatar" src="/assets/host-romain-daniellou.jpg" alt="Romain Daniellou" width="360" height="360" loading="lazy" decoding="async">
+        <h3>Romain Daniellou</h3>
+        <p class="role">Host &middot; Epic Cash Monthly Webinar</p>
+        <p>Every month Romain hosts the Epic Cash Monthly Webinar, where founder Max Freeman presents the project's latest news and answers the community's questions.</p>
+        <p><a href="https://www.epiccashnetwork.com" target="_blank" rel="noopener noreferrer">See the monthly webinar &rarr;</a></p>
+      </article>
+      <div class="pros">
+        <article class="card reveal"><h3>Close to the source</h3><p>He hosts the monthly session with the founder of Epic Cash, so what you learn is current, not last year's forum posts.</p></article>
+        <article class="card reveal"><h3>Entirely one-to-one</h3><p>No group and no recorded course. The time is yours, and so are the questions.</p></article>
+        <article class="card reveal"><h3>Plain language</h3><p>No technical background is needed. Every new word is explained when it first comes up.</p></article>
+        <article class="card reveal"><h3>You stay in control</h3><p>Your coins sit in your own wallet. Romain never holds your money and never asks for your recovery phrase.</p></article>
+        <article class="card reveal"><h3>The whole journey, one guide</h3><p>Understanding, buying and storing are handled together, so nothing falls between three different tutorials.</p></article>
+        <article class="card reveal"><h3>Done right the first time</h3><p>A tested backup and a small trial transfer come before any large amount moves. Mistakes here cannot be undone, so they are designed out.</p></article>
+        <article class="card reveal"><h3>Discreet</h3><p>What you hold and what you discuss stay between you and Romain.</p></article>
+        <article class="card reveal"><h3>There when you need more</h3><p>After the course, further help is available by the hour, with no subscription.</p></article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="pricing">
+  <div class="wrap">
+    <div class="head reveal">
+      <span class="eyebrow">Pricing</span>
+      <h2>Two prices, nothing hidden</h2>
+      <p class="muted">Prices are in US dollars and are for Romain's time and guidance. The Epic Cash you choose to buy is your own separate purchase.</p>
+    </div>
+    <div class="prices">
+      <article class="card main-price reveal">
+        <p class="role">The course + initial set-up</p>
+        <p class="price gold">$<span data-count="5000">5,000</span></p>
+        <p>Everything needed to go from newcomer to holding your own EPIC in cold storage.</p>
+        <ul class="ticks">
+          <li>The full course: understand, buy, store</li>
+          <li>Your first purchase, guided step by step</li>
+          <li>Your wallet set up with you, on your device</li>
+          <li>Your backup written down and tested</li>
+          <li>Cold storage in place before you finish</li>
+        </ul>
+        <a class="btn btn-primary" href="#book">Book the course</a>
+      </article>
+      <article class="card reveal">
+        <p class="role">Further consulting</p>
+        <p class="price gold">$<span data-count="1000">1,000</span><small>per hour</small></p>
+        <p>For anything beyond the course, whenever you want it.</p>
+        <ul class="ticks">
+          <li>A second wallet or a larger set-up</li>
+          <li>A review of how you store your coins</li>
+          <li>Help for a family member or business partner</li>
+          <li>Any question, answered privately</li>
+        </ul>
+        <a class="btn btn-ghost" href="#book">Ask about extra hours</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap">
+    <div class="head reveal">
+      <span class="eyebrow">Your safety</span>
+      <h2>What Romain will never do</h2>
+      <p class="muted">These rules protect you with any adviser, not only this one.</p>
+    </div>
+    <div class="promise">
+      <article class="card reveal"><h3>Never ask for your recovery phrase</h3><p>Not on a call, not by message, not "to check it". Anyone who has those words has your coins.</p></article>
+      <article class="card reveal"><h3>Never hold or move your money</h3><p>Every purchase and every transfer is made by you, from your own accounts, with guidance.</p></article>
+      <article class="card reveal"><h3>Never promise a profit</h3><p>This is education and practical help. It is not investment advice, and prices can fall as well as rise.</p></article>
+      <article class="card reveal"><h3>Never contact you first asking for payment</h3><p>Bookings start from this page only. Treat any unexpected message offering "Epic Cash help" as a scam.</p></article>
+    </div>
+  </div>
+</section>
+
+<section id="book">
+  <div class="wrap grid-2">
+    <div class="reveal">
+      <span class="eyebrow">Book a consultation</span>
+      <h2>Tell Romain where you are starting from</h2>
+      <p class="muted">Send a short note. There is nothing to pay on this page.</p>
+      <ol class="steps">
+        <li><h3>Send your request</h3><p>Your name, your email and a line or two about what you need.</p></li>
+        <li><h3>Romain replies by email</h3><p>He confirms the programme suits you and proposes a time.</p></li>
+        <li><h3>You start</h3><p>Payment and dates are agreed with Romain directly, before the first session.</p></li>
+      </ol>
+    </div>
+
+    <div class="card reveal">
+      <h3>Request a consultation</h3>
+      <form id="enquiry" novalidate>
+        <label for="name">Your name</label>
+        <input id="name" name="name" type="text" autocomplete="name" maxlength="80" required>
+        <label for="email">Email address</label>
+        <input id="email" name="email" type="email" autocomplete="email" inputmode="email" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="you@example.com" maxlength="254" required>
+        <label for="topic">What would you like?</label>
+        <select id="topic" name="topic">
+          <option value="course">The course + initial set-up ($5,000)</option>
+          <option value="hourly">Consulting by the hour ($1,000 per hour)</option>
+          <option value="unsure">Not sure yet</option>
+        </select>
+        <label for="message">Anything Romain should know? <span class="muted small">(optional)</span></label>
+        <textarea id="message" name="message" maxlength="1500" aria-describedby="warn"></textarea>
+        <p class="small" id="warn" style="margin:0;color:var(--gold)">Never write a password or a recovery phrase here.</p>
+        <div class="hp" aria-hidden="true"><label for="website">Leave this empty</label><input id="website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+        <button class="btn btn-primary" type="submit" id="sendBtn">Send my request</button>
+        <p class="msg" id="formMsg" role="status" aria-live="polite"></p>
+        <p class="small muted" style="margin:0">Your details are used only to answer this request. They are not added to any mailing list.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="faq">
+  <div class="wrap faq">
+    <span class="eyebrow">Questions</span>
+    <h2>Good to know</h2>
+    <details>
+      <summary>Do I need any experience with cryptocurrency?</summary>
+      <p>No. The programme starts from the beginning and is given in plain language.</p>
+    </details>
+    <details>
+      <summary>Does the $5,000 include the Epic Cash itself?</summary>
+      <p>No. The price is for the course and the initial set-up. How much Epic Cash you buy, if any, is your own decision and your own purchase, made from your own account.</p>
+    </details>
+    <details>
+      <summary>What exactly is cold storage?</summary>
+      <p>It means the keys to your coins are kept on a device that is not connected to the internet, with a written backup stored separately. It protects against online theft. It does not protect against losing your backup, which is why the backup is tested with you.</p>
+    </details>
+    <details>
+      <summary>Will Romain have access to my coins?</summary>
+      <p>No. You create the wallet, you hold the keys and you make every transfer. Romain guides; he never takes control.</p>
+    </details>
+    <details>
+      <summary>Is this investment advice?</summary>
+      <p>No. It is education and practical help with the tools. Romain does not tell you whether, when or how much to buy. Digital currencies carry risk and you can lose money.</p>
+    </details>
+    <details>
+      <summary>What is Epic Cash, in one paragraph?</summary>
+      <p>Epic Cash (EPIC) is an open-source, peer-to-peer digital currency. Its supply is fixed at 21 million coins, the same cap as Bitcoin. Mining began in September 2019 from zero, with no pre-mine and no ICO, and it is built on Mimblewimble, so addresses and amounts are not stored on the blockchain. Figures as stated on <a href="https://epiccash.com" target="_blank" rel="noopener noreferrer">epiccash.com</a>.</p>
+    </details>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <ul class="links" aria-label="Epic Cash links">
+        <li><a href="https://www.epiccashnetwork.com" target="_blank" rel="noopener noreferrer">Monthly webinar</a></li>
+        <li><a href="https://epiccash.com" target="_blank" rel="noopener noreferrer">epiccash.com</a></li>
+        <li><a href="https://epiccash.com/downloads" target="_blank" rel="noopener noreferrer">Official wallets</a></li>
+      </ul>
+      <a href="#top">Back to top</a>
+    </div>
+    <p>Education and practical guidance only. Nothing on this page or in the sessions is financial, investment, tax or legal advice. Digital currencies carry risk, including the loss of everything you put in; do your own research. This is an independent service and is not operated by the Epic Cash project.</p>
+  </div>
+</footer>
+
+<script>
+/* ---------- Motion (purely visual; the page reads and works without it) ---------- */
+(function () {
+  'use strict';
+  var root = document.documentElement;
+  var calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches; // visitor asked for less motion
+  root.classList.add('js');
+
+  // Count a price up to its real figure. The real figure is already in the page, so without the script it is simply shown.
+  function countUp(el) {
+    var end = +el.getAttribute('data-count'), t0 = null;
+    function step(t) {
+      if (!t0) t0 = t;
+      var p = Math.min(1, (t - t0) / 1300);
+      el.textContent = Math.round(end * (1 - Math.pow(1 - p, 3))).toLocaleString('en-US');
+      if (p < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+
+  // Blocks appear once, when they reach the screen. The path and the cold-storage scene play once at the same moment.
+  var watched = Array.prototype.slice.call(document.querySelectorAll('.reveal, #path, #scene'));
+  watched.forEach(function (el) {
+    if (!el.classList.contains('reveal')) return;
+    var i = Array.prototype.indexOf.call(el.parentNode.children, el);
+    el.style.setProperty('--d', Math.min(i, 5) * 0.08 + 's');
+  });
+  function show(el) {
+    if (el.classList.contains('in')) return;
+    el.classList.add('in');
+    if (!calm) Array.prototype.forEach.call(el.querySelectorAll('[data-count]'), countUp);
+    setTimeout(function () { el.classList.add('done'); }, 1400); // hand hover effects back afterwards
+  }
+  if (calm || !('IntersectionObserver' in window)) watched.forEach(show);
+  else {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { if (en.isIntersecting) { show(en.target); io.unobserve(en.target); } });
+    }, { threshold: 0.18 });
+    watched.forEach(function (el) { io.observe(el); });
+    // Safety net: if the browser never reports a block (very tall blocks on small screens), show what is on screen anyway.
+    setInterval(function () {
+      var vh = window.innerHeight;
+      watched.forEach(function (el) { var r = el.getBoundingClientRect(); if (r.top < vh * 0.85 && r.bottom > 0) show(el); });
+    }, 600);
+  }
+
+  // Gold reading-progress line and the background shapes that drift with the scroll
+  var bar = document.getElementById('progress'), bg = document.getElementById('bgfx'), ticking = false;
+  function onScroll() {
+    ticking = false;
+    var y = window.scrollY, max = root.scrollHeight - window.innerHeight;
+    bar.style.transform = 'scaleX(' + (max > 0 ? Math.min(1, y / max) : 0) + ')';
+    if (!calm) bg.style.setProperty('--sy', y.toFixed(1));
+  }
+  window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
+  onScroll();
+
+  // Menu on phones
+  var navEl = document.getElementById('nav'), navToggle = document.getElementById('navToggle'), headerEl = document.querySelector('header');
+  function setMenu(open) { navEl.classList.toggle('open', open); navToggle.setAttribute('aria-expanded', open ? 'true' : 'false'); }
+  navToggle.addEventListener('click', function () { setMenu(!navEl.classList.contains('open')); });
+  navEl.addEventListener('click', function (e) { if (e.target.closest('a')) setMenu(false); });
+  document.addEventListener('click', function (e) { if (!e.target.closest('header')) setMenu(false); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && navEl.classList.contains('open')) { setMenu(false); navToggle.focus(); } });
+  function setHeader() { root.style.setProperty('--hh', headerEl.offsetHeight + 'px'); }
+  setHeader(); window.addEventListener('resize', setHeader);
+
+  // Soft light that follows the pointer across cards
+  document.addEventListener('pointermove', function (e) {
+    var c = e.target.closest && e.target.closest('.card');
+    if (!c) return;
+    var r = c.getBoundingClientRect();
+    c.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+    c.style.setProperty('--my', (e.clientY - r.top) + 'px');
+  }, { passive: true });
+
+  // Links that jump within the page
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href^="#"]');
+    if (!a || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey) return;
+    var id = a.getAttribute('href').slice(1), target = id && document.getElementById(id);
+    if (!target) return;
+    e.preventDefault();
+    target.scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'start' });
+    if (history.replaceState) history.replaceState(null, '', '#' + id);
+  });
+})();
+
+/* ---------- Enquiry form ---------- */
+(function () {
+  'use strict';
+
+  /* ---------- Settings: the only line to edit ---------- */
+  // Web address of the Google script that receives requests (the same script as the webinar sign-up; see email-service/Code.gs).
+  // Empty = the form is not connected and says so.
+  var ENQUIRY_ENDPOINT = '';
+  /* ----------------------------------------------------- */
+
+  var form = document.getElementById('enquiry'), msg = document.getElementById('formMsg'), btn = document.getElementById('sendBtn'), busy = false;
+  function say(text, kind) { msg.textContent = text; msg.className = 'msg ' + kind; }
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (busy) return;
+    var name = form.elements.name.value.trim(), email = form.email.value.trim(), message = form.message.value.trim();
+    if (form.website.value) { say('Thank you. Your request has been sent.', 'ok'); return; } // hidden field filled = a bot; send nothing
+    if (name.length < 2) { say('Please enter your name.', 'err'); form.elements.name.focus(); return; }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email) || email.length > 254) { say('Please enter a valid email address.', 'err'); form.email.focus(); return; }
+    if (!/^https:\/\//i.test(ENQUIRY_ENDPOINT)) { say('Preview only: the form is not connected yet, so nothing was sent or saved.', 'info'); return; }
+
+    busy = true; btn.disabled = true; say('Sending…', 'info');
+    var settled = false;
+    function finish(text, kind, clear) {
+      if (settled) return;
+      settled = true; busy = false; btn.disabled = false; clearTimeout(timer);
+      if (clear) form.reset();
+      say(text, kind);
+    }
+    var failText = 'That did not go through. Please check your connection and try again.';
+    var timer = setTimeout(function () { finish(failText, 'err', false); }, 20000);
+
+    fetch(ENQUIRY_ENDPOINT, {
+      // Sent as plain text on purpose: the Google script accepts that from any website without an extra permission round-trip.
+      method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({ type: 'consult', name: name, email: email, topic: form.topic.value, message: message }),
+      credentials: 'omit', referrerPolicy: 'no-referrer', redirect: 'follow', keepalive: true
+    }).then(function (r) {
+      if (!r.ok) throw new Error('bad status');
+      return r.json();
+    }).then(function (res) {
+      // "kind" proves the reply came from the part of the script that handles consulting requests.
+      if (res && res.ok && res.kind === 'consult') finish('Thank you. Your request has reached Romain, and he will reply by email.', 'ok', true);
+      else if (res && res.error === 'email') finish('Please enter a valid email address.', 'err', false);
+      else if (res && res.error === 'name') finish('Please enter your name.', 'err', false);
+      else if (res && res.error === 'busy') finish('Many requests have come in today. Please try again tomorrow.', 'info', false);
+      else throw new Error('refused');
+    }).catch(function () { finish(failText, 'err', false); });
+  });
+})();
+</script>
+</body>
+</html>

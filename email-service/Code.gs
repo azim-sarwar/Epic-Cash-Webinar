@@ -23,6 +23,11 @@ const CONFIG = {
   DAILY_CAP: 300,      // most invite emails per day (Google allows about 1,500 on Workspace, 100 on free Gmail)
   RESEND_HOURS: 24,    // the same address cannot be sent another invite within this many hours
   SHEET_NAME: 'Subscribers',
+
+  // Consulting requests from consult.epiccashnetwork.com (see consult/index.html)
+  CONSULT_SHEET: 'Consulting requests', // tab the requests are saved in (created by itself the first time)
+  CONSULT_NOTIFY: 'info@epiccashnetwork.com', // who is emailed when a request arrives; several addresses: separate with commas
+  CONSULT_DAILY_CAP: 40, // most requests accepted per day, so the form cannot be used to flood the inbox
 };
 /* ------------------------------------------------------ */
 
@@ -61,6 +66,7 @@ function handle_(e) {
   let body = {};
   try { body = JSON.parse((e && e.postData && e.postData.contents) || '{}'); } catch (err) { return { ok: false, error: 'email' }; }
   if (body.website) return { ok: true }; // hidden field filled in = a bot; pretend success, do nothing
+  if (body.type === 'consult') return handleConsult_(body); // a consulting request, not a webinar sign-up
 
   const email = String(body.email || '').trim().toLowerCase();
   if (!isValidEmail_(email)) return { ok: false, error: 'email' };
@@ -100,6 +106,78 @@ function handle_(e) {
       sheet.appendRow([email, now, now, 'invite sent']);
     }
     return { ok: true };
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+/* ---------- Consulting requests (consult.epiccashnetwork.com) ---------- */
+
+const CONSULT_TOPICS = {
+  course: 'The course + initial set-up ($5,000)',
+  hourly: 'Consulting by the hour ($1,000 per hour)',
+  unsure: 'Not sure yet'
+};
+
+/**
+ * Makes typed text safe to store and to email: removes invisible control characters, limits the length,
+ * and puts an apostrophe in front of anything a spreadsheet would run as a formula (= + - @).
+ */
+function cleanText_(value, max) {
+  let t = String(value == null ? '' : value).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, '').trim().slice(0, max);
+  if (/^[=+\-@\t\r]/.test(t)) t = "'" + t;
+  return t;
+}
+
+/** Saves a consulting request in its own tab and emails a plain-text notice. The reply always carries kind: 'consult'. */
+function handleConsult_(body) {
+  const email = String(body.email || '').trim().toLowerCase();
+  if (!isValidEmail_(email)) return { ok: false, kind: 'consult', error: 'email' };
+  const name = cleanText_(body.name, 80).replace(/[\r\n]+/g, ' ');
+  if (name.replace(/'/g, '').length < 2) return { ok: false, kind: 'consult', error: 'name' };
+  const topic = CONSULT_TOPICS[body.topic] || CONSULT_TOPICS.unsure; // only the three known choices are ever stored
+  const message = cleanText_(body.message, 1500);
+
+  const lock = LockService.getScriptLock();
+  lock.waitLock(20000);
+  try {
+    const now = new Date();
+    const props = PropertiesService.getScriptProperties();
+    const dayKey = 'consult_' + Utilities.formatDate(now, 'UTC', 'yyyyMMdd');
+    const today = Number(props.getProperty(dayKey) || 0);
+    if (today >= CONFIG.CONSULT_DAILY_CAP) return { ok: false, kind: 'consult', error: 'busy' };
+
+    const book = SpreadsheetApp.getActiveSpreadsheet();
+    let sheet = book.getSheetByName(CONFIG.CONSULT_SHEET);
+    if (!sheet) {
+      sheet = book.insertSheet(CONFIG.CONSULT_SHEET);
+      sheet.appendRow(['Received', 'Name', 'Email', 'Wants', 'Message', 'Status']);
+      sheet.setFrozenRows(1);
+    }
+    sheet.appendRow([now, name, email, topic, message, 'new']);
+    props.setProperty(dayKey, String(today + 1));
+
+    // Plain text only, so nothing the visitor typed can be shown as a link or a picture in the email.
+    const text = [
+      'New consulting request from consult.epiccashnetwork.com',
+      '',
+      'Name:   ' + name,
+      'Email:  ' + email,
+      'Wants:  ' + topic,
+      '',
+      'Message:',
+      message || '(none)',
+      '',
+      'Reply to this email to answer ' + name + ' directly.',
+      'Saved in the tab "' + CONFIG.CONSULT_SHEET + '" of the Google Sheet.'
+    ].join('\n');
+    try {
+      MailApp.sendEmail({ to: CONFIG.CONSULT_NOTIFY, replyTo: email, name: 'Epic Cash Consulting', subject: 'New consulting request: ' + name, body: text });
+    } catch (err) {
+      console.error(err); // the request is already saved in the sheet, so it is not lost if the email fails
+      sheet.getRange(sheet.getLastRow(), 6).setValue('new (notice email failed)');
+    }
+    return { ok: true, kind: 'consult' };
   } finally {
     lock.releaseLock();
   }

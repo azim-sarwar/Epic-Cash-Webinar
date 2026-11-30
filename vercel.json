@@ -1,7 +1,8 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "rewrites": [
-    { "source": "/calendar.ics", "destination": "/api/calendar" }
+    { "source": "/calendar.ics", "destination": "/api/calendar" },
+    { "source": "/", "has": [{ "type": "host", "value": "consult.epiccashnetwork.com" }], "destination": "/consult/index.html" }
   ],
   "headers": [
     {

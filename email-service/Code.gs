@@ -25,6 +25,7 @@ const CONFIG = {
   SHEET_NAME: 'Subscribers',
 
   // Consulting requests from consult.epiccashnetwork.com (see consult/index.html)
+  CONSULT_BOOK_ID: '1RHF9KrvNtMm_z1SAL3t9-7LFHxpuJHLsEflehpZB2hg', // the separate Google Sheet "Epic Cash Consulting Requests" (the long code in its web address); empty = save in this sheet instead
   CONSULT_SHEET: 'Consulting requests', // tab the requests are saved in (created by itself the first time)
   CONSULT_NOTIFY: 'info@epiccashnetwork.com', // who is emailed when a request arrives; several addresses: separate with commas
   CONSULT_DAILY_CAP: 40, // most requests accepted per day, so the form cannot be used to flood the inbox
@@ -147,14 +148,23 @@ function handleConsult_(body) {
     const today = Number(props.getProperty(dayKey) || 0);
     if (today >= CONFIG.CONSULT_DAILY_CAP) return { ok: false, kind: 'consult', error: 'busy' };
 
-    const book = SpreadsheetApp.getActiveSpreadsheet();
+    // Requests go to their own Google Sheet, kept apart from the webinar subscribers.
+    // If that sheet cannot be opened (deleted, or access removed), they are saved in this sheet instead, so none is lost.
+    let book = null, fellBack = false;
+    if (CONFIG.CONSULT_BOOK_ID) {
+      try { book = SpreadsheetApp.openById(CONFIG.CONSULT_BOOK_ID); } catch (err) { console.error(err); fellBack = true; }
+    }
+    if (!book) book = SpreadsheetApp.getActiveSpreadsheet();
     let sheet = book.getSheetByName(CONFIG.CONSULT_SHEET);
     if (!sheet) {
-      sheet = book.insertSheet(CONFIG.CONSULT_SHEET);
+      const first = book.getSheets()[0];
+      // a brand-new Google Sheet has one empty tab: use it rather than leaving it empty beside the real one
+      if (book.getSheets().length === 1 && first.getLastRow() === 0) { sheet = first; sheet.setName(CONFIG.CONSULT_SHEET); }
+      else sheet = book.insertSheet(CONFIG.CONSULT_SHEET);
       sheet.appendRow(['Received', 'Name', 'Email', 'Wants', 'Message', 'Status']);
       sheet.setFrozenRows(1);
     }
-    sheet.appendRow([now, name, email, topic, message, 'new']);
+    sheet.appendRow([now, name, email, topic, message, fellBack ? 'new (saved in the subscribers sheet: the consulting sheet could not be opened)' : 'new']);
     props.setProperty(dayKey, String(today + 1));
 
     // Plain text only, so nothing the visitor typed can be shown as a link or a picture in the email.
@@ -169,7 +179,7 @@ function handleConsult_(body) {
       message || '(none)',
       '',
       'Reply to this email to answer ' + name + ' directly.',
-      'Saved in the tab "' + CONFIG.CONSULT_SHEET + '" of the Google Sheet.'
+      'Saved in the Google Sheet "' + book.getName() + '", tab "' + CONFIG.CONSULT_SHEET + '".'
     ].join('\n');
     try {
       MailApp.sendEmail({ to: CONFIG.CONSULT_NOTIFY, replyTo: email, name: 'Epic Cash Consulting', subject: 'New consulting request: ' + name, body: text });

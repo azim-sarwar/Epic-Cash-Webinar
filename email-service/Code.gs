@@ -33,7 +33,8 @@ const CONFIG = {
   // account's own address. If SEND_FROM stops being a "Send mail as" address of that account, the emails are not sent at all
   // (the request is still saved, and the sheet says the email failed) rather than going out under the personal address.
   CONSULT_NOTIFY: 'info@epiccashnetwork.com',
-  CONSULT_DAILY_CAP: 40, // most requests accepted per day, so the form cannot be used to flood the inbox
+  CONSULT_DAILY_CAP: 40, // requests per day that get emails (the alert and the confirmation); later ones that day are still saved, without emails
+  CONSULT_DAILY_HARD_CAP: 300, // requests per day that are saved at all; beyond this the form refuses until the next day (the day changes at midnight UTC)
   CONSULT_CONFIRM_HOURS: 24, // the visitor's confirmation email goes to the same address at most once in this many hours
 };
 /* ------------------------------------------------------ */
@@ -226,7 +227,8 @@ function handleConsult_(body) {
     const props = PropertiesService.getScriptProperties();
     const dayKey = 'consult_' + Utilities.formatDate(now, 'UTC', 'yyyyMMdd');
     const today = Number(props.getProperty(dayKey) || 0);
-    if (today >= CONFIG.CONSULT_DAILY_CAP) return { ok: false, kind: 'consult', error: 'busy' };
+    if (today >= CONFIG.CONSULT_DAILY_HARD_CAP) return { ok: false, kind: 'consult', error: 'busy' };
+    const overLimit = today >= CONFIG.CONSULT_DAILY_CAP; // still saved, so no real visitor is lost, but no more emails today
 
     // Requests go to their own Google Sheet, kept apart from the webinar subscribers.
     // If that sheet cannot be opened (deleted, or access removed), they are saved in this sheet instead, so none is lost.
@@ -260,9 +262,26 @@ function handleConsult_(body) {
     let status = 'new';
     if (earlier) status += ' (' + ordinal_(earlier + 1) + ' request from this email)';
     if (fellBack) status += ' (saved in the subscribers sheet: the consulting sheet could not be opened)';
+    if (overLimit) status += ' (saved without emails: daily limit reached)';
     sheet.appendRow([now, name, email, topic, message, status, '']);
     const rowNo = sheet.getLastRow();
     props.setProperty(dayKey, String(today + 1));
+
+    if (overLimit) {
+      sheet.getRange(rowNo, 7).setValue('not sent: daily limit reached');
+      // One warning email, on the first request over the limit, so the team knows to look at the sheet.
+      if (today === CONFIG.CONSULT_DAILY_CAP) {
+        try {
+          const warnFrom = sendFrom_();
+          if (warnFrom) GmailApp.sendEmail(CONFIG.CONSULT_NOTIFY || warnFrom, 'Consulting requests: daily email limit reached',
+            'More than ' + CONFIG.CONSULT_DAILY_CAP + ' consulting requests have arrived today.\n\n' +
+            'Further requests today are still saved in the Google Sheet "' + book.getName() + '", but without an alert email to you and without a confirmation email to the visitor. Please check the sheet.\n\n' +
+            'If these are not real requests, the form may be under attack. Emails start again tomorrow (the day changes at midnight UTC).',
+            { from: warnFrom, name: 'Epic Cash Consulting' });
+        } catch (err) { console.error(err); }
+      }
+      return { ok: true, kind: 'consult', confirmed: false };
+    }
 
     // Plain text only, so nothing the visitor typed can be shown as a link or a picture in the email.
     const text = [

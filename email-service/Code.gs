@@ -27,7 +27,9 @@ const CONFIG = {
   // Consulting requests from consult.epiccashnetwork.com (see consult/index.html)
   CONSULT_BOOK_ID: '1RHF9KrvNtMm_z1SAL3t9-7LFHxpuJHLsEflehpZB2hg', // the separate Google Sheet "Epic Cash Consulting Requests" (the long code in its web address); empty = save in this sheet instead
   CONSULT_SHEET: 'Consulting requests', // tab the requests are saved in (created by itself the first time)
-  CONSULT_NOTIFY: 'info@epiccashnetwork.com', // who is emailed when a request arrives; several addresses: separate with commas
+  // Who is emailed when a request arrives; several addresses: separate with commas. Empty = the Google account that published this script.
+  // Do NOT put info@epiccashnetwork.com here: it is another name for that same account, so Gmail files the alert under Sent and it never shows in the inbox.
+  CONSULT_NOTIFY: '',
   CONSULT_DAILY_CAP: 40, // most requests accepted per day, so the form cannot be used to flood the inbox
 };
 /* ------------------------------------------------------ */
@@ -199,7 +201,7 @@ function handleConsult_(body) {
       'Saved in the Google Sheet "' + book.getName() + '", tab "' + CONFIG.CONSULT_SHEET + '".'
     ].join('\n');
     try {
-      MailApp.sendEmail({ to: CONFIG.CONSULT_NOTIFY, replyTo: email, name: 'Epic Cash Consulting', subject: 'New consulting request: ' + name, body: text });
+      MailApp.sendEmail({ to: CONFIG.CONSULT_NOTIFY || Session.getEffectiveUser().getEmail(), replyTo: email, name: 'Epic Cash Consulting', subject: 'New consulting request: ' + name, body: text });
     } catch (err) {
       console.error(err); // the request is already saved in the sheet, so it is not lost if the email fails
       sheet.getRange(sheet.getLastRow(), 6).setValue(status + ' (notice email failed)');

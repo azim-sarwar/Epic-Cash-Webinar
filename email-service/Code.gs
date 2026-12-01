@@ -130,6 +130,13 @@ function cleanText_(value, max) {
   return t;
 }
 
+/** 2 -> "2nd", 3 -> "3rd", 4 -> "4th", 11 -> "11th", 22 -> "22nd". */
+function ordinal_(n) {
+  const tens = n % 100, units = n % 10;
+  if (tens >= 11 && tens <= 13) return n + 'th';
+  return n + (units === 1 ? 'st' : units === 2 ? 'nd' : units === 3 ? 'rd' : 'th');
+}
+
 /** Saves a consulting request in its own tab and emails a plain-text notice. The reply always carries kind: 'consult'. */
 function handleConsult_(body) {
   const email = String(body.email || '').trim().toLowerCase();
@@ -164,7 +171,17 @@ function handleConsult_(body) {
       sheet.appendRow(['Received', 'Name', 'Email', 'Wants', 'Message', 'Status']);
       sheet.setFrozenRows(1);
     }
-    sheet.appendRow([now, name, email, topic, message, fellBack ? 'new (saved in the subscribers sheet: the consulting sheet could not be opened)' : 'new']);
+    // Has this email address written before? Nothing is removed or merged: a repeat is saved like any other and flagged in Status.
+    let earlier = 0;
+    const lastRow = sheet.getLastRow();
+    if (lastRow > 1) {
+      const emails = sheet.getRange(2, 3, lastRow - 1, 1).getValues();
+      for (let i = 0; i < emails.length; i++) if (String(emails[i][0]).trim().toLowerCase() === email) earlier++;
+    }
+    let status = 'new';
+    if (earlier) status += ' (' + ordinal_(earlier + 1) + ' request from this email)';
+    if (fellBack) status += ' (saved in the subscribers sheet: the consulting sheet could not be opened)';
+    sheet.appendRow([now, name, email, topic, message, status]);
     props.setProperty(dayKey, String(today + 1));
 
     // Plain text only, so nothing the visitor typed can be shown as a link or a picture in the email.
@@ -173,7 +190,7 @@ function handleConsult_(body) {
       '',
       'Name:   ' + name,
       'Email:  ' + email,
-      'Wants:  ' + topic,
+      'Wants:  ' + topic + (earlier ? '\nNote:   this is the ' + ordinal_(earlier + 1) + ' request from this email address' : ''),
       '',
       'Message:',
       message || '(none)',
@@ -185,7 +202,7 @@ function handleConsult_(body) {
       MailApp.sendEmail({ to: CONFIG.CONSULT_NOTIFY, replyTo: email, name: 'Epic Cash Consulting', subject: 'New consulting request: ' + name, body: text });
     } catch (err) {
       console.error(err); // the request is already saved in the sheet, so it is not lost if the email fails
-      sheet.getRange(sheet.getLastRow(), 6).setValue('new (notice email failed)');
+      sheet.getRange(sheet.getLastRow(), 6).setValue(status + ' (notice email failed)');
     }
     return { ok: true, kind: 'consult' };
   } finally {

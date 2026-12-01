@@ -27,9 +27,11 @@ const CONFIG = {
   // Consulting requests from consult.epiccashnetwork.com (see consult/index.html)
   CONSULT_BOOK_ID: '1RHF9KrvNtMm_z1SAL3t9-7LFHxpuJHLsEflehpZB2hg', // the separate Google Sheet "Epic Cash Consulting Requests" (the long code in its web address); empty = save in this sheet instead
   CONSULT_SHEET: 'Consulting requests', // tab the requests are saved in (created by itself the first time)
-  // Who is emailed when a request arrives; several addresses: separate with commas. Empty = the Google account that published this script.
-  // Do NOT put info@epiccashnetwork.com here: it is another name for that same account, so Gmail files the alert under Sent and it never shows in the inbox.
-  CONSULT_NOTIFY: '',
+  // Who is emailed when a request arrives; several addresses: separate with commas. Empty = SEND_FROM.
+  // Every consulting email (this alert and the visitor's confirmation) is sent FROM SEND_FROM and never from the Google
+  // account's own address. If SEND_FROM stops being a "Send mail as" address of that account, the emails are not sent at all
+  // (the request is still saved, and the sheet says the email failed) rather than going out under the personal address.
+  CONSULT_NOTIFY: 'info@epiccashnetwork.com',
   CONSULT_DAILY_CAP: 40, // most requests accepted per day, so the form cannot be used to flood the inbox
   CONSULT_CONFIRM_HOURS: 24, // the visitor's confirmation email goes to the same address at most once in this many hours
 };
@@ -140,7 +142,7 @@ function safeGreetingName_(name) {
 }
 
 /**
- * Emails the visitor a confirmation that their consulting request arrived. Sent from CONFIG.SEND_FROM when Gmail allows it.
+ * Emails the visitor a confirmation that their consulting request arrived. Sent from CONFIG.SEND_FROM, or not at all.
  * Only fixed wording goes in, plus their name (if it is a plain name), the choice they picked from the list, and the time.
  * The message they typed is never included, so the form cannot be used to send a stranger someone else's text or links.
  */
@@ -187,13 +189,9 @@ function sendConsultConfirmation_(email, name, topic, now) {
     '</div>';
   const subject = 'We received your consulting request';
   const from = sendFrom_();
-  if (from) {
-    GmailApp.sendEmail(email, subject, text, { from: from, htmlBody: html, name: 'Epic Cash Consulting' });
-  } else {
-    const options = { to: email, subject: subject, body: text, htmlBody: html, name: 'Epic Cash Consulting' };
-    if (CONFIG.SEND_FROM) options.replyTo = CONFIG.SEND_FROM;
-    MailApp.sendEmail(options);
-  }
+  // No fallback to the Google account's own address: a visitor must only ever see the Epic Cash address.
+  if (!from) throw new Error(CONFIG.SEND_FROM + ' is not a "Send mail as" address of this account, so the confirmation was not sent');
+  GmailApp.sendEmail(email, subject, text, { from: from, htmlBody: html, name: 'Epic Cash Consulting' });
 }
 
 /** 2 -> "2nd", 3 -> "3rd", 4 -> "4th", 11 -> "11th", 22 -> "22nd". */
@@ -272,7 +270,10 @@ function handleConsult_(body) {
       'Saved in the Google Sheet "' + book.getName() + '", tab "' + CONFIG.CONSULT_SHEET + '".'
     ].join('\n');
     try {
-      MailApp.sendEmail({ to: CONFIG.CONSULT_NOTIFY || Session.getEffectiveUser().getEmail(), replyTo: email, name: 'Epic Cash Consulting', subject: 'New consulting request: ' + name, body: text });
+      const alertFrom = sendFrom_();
+      if (!alertFrom) throw new Error(CONFIG.SEND_FROM + ' is not a "Send mail as" address of this account, so the alert was not sent');
+      // Sent with GmailApp from the Epic Cash address: sent this way it arrives in the inbox even when it is addressed to that same address.
+      GmailApp.sendEmail(CONFIG.CONSULT_NOTIFY || alertFrom, 'New consulting request: ' + name, text, { from: alertFrom, replyTo: email, name: 'Epic Cash Consulting' });
     } catch (err) {
       console.error(err); // the request is already saved in the sheet, so it is not lost if the email fails
       sheet.getRange(rowNo, 6).setValue(status + ' (notice email failed)');

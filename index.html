@@ -269,6 +269,21 @@ footer{border-top:1px solid var(--line);padding:40px 0 56px;color:var(--muted);f
 .count b.pop{animation:pop .45s cubic-bezier(.2,.9,.3,1.3)}
 .count div{overflow:hidden}
 
+/* Where to watch: one small button per channel, under the main button of the next-session card */
+.watch-label{margin:16px 0 8px;text-align:center;font-size:.76rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.live .watch-label{color:var(--gold)}
+.watch{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:0;padding:0;list-style:none}
+.watch li{animation:rise .5s ease backwards}
+.watch li:nth-child(1){animation-delay:.25s}.watch li:nth-child(2){animation-delay:.32s}.watch li:nth-child(3){animation-delay:.39s}
+.watch li:nth-child(4){animation-delay:.46s}.watch li:nth-child(5){animation-delay:.53s}
+.watch a{display:inline-flex;align-items:center;gap:7px;min-height:40px;padding:7px 13px;border:1px solid var(--line);border-radius:999px;background:#0b0b0a;
+  color:var(--text);font-size:.88rem;font-weight:600;text-decoration:none;transition:border-color .2s,color .2s,transform .2s}
+.watch a:hover,.watch a:focus-visible{border-color:var(--gold-deep);color:var(--gold);transform:translateY(-2px)}
+.watch svg{width:16px;height:16px;flex:none;fill:currentColor;transition:transform .3s cubic-bezier(.3,1.6,.5,1)}
+.watch svg.line{fill:none;stroke:currentColor;stroke-width:2}
+.watch svg .solid{fill:currentColor;stroke:none}
+.watch a:hover svg{transform:scale(1.18) rotate(-6deg)}
+
 /* Moving strip */
 /* Pinned: once it reaches the header it stays just below it for the rest of the page (--hh = header height, set by the script) */
 .ticker{position:sticky;top:var(--hh,65px);z-index:4;overflow:hidden;border-block:1px solid var(--line);background:#0a0a09;padding:15px 0;
@@ -421,7 +436,15 @@ summary::after{transition:transform .25s}
         <div><b id="cs">0</b><span>Secs</span></div>
       </div>
       <a class="btn btn-primary pulse" id="joinBtn" href="#save">Save my seat</a>
-      <p class="small muted" id="joinNote" style="margin:12px 0 0;text-align:center">The join link will be published here before each session.</p>
+      <!-- Where the webinar is streamed. Keep the same as CHANNELS in api/calendar.js and email-service/Code.gs. -->
+      <p class="watch-label" id="watchLabel">Watch live on</p>
+      <ul class="watch" aria-labelledby="watchLabel">
+        <li><a href="https://www.youtube.com/@EpicCashNetwork" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>YouTube</a></li>
+        <li><a href="https://x.com/EpicCashNetwork" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg>X</a></li>
+        <li><a href="https://www.facebook.com/EpicCashNetwork" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z"/></svg>Facebook</a></li>
+        <li><a href="https://www.instagram.com/epic_cash_network/" target="_blank" rel="noopener noreferrer"><svg class="line" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.4"/><circle class="solid" cx="17.6" cy="6.4" r="1.3"/></svg>Instagram</a></li>
+        <li><a href="https://www.tiktok.com/@epic_cash_network" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg>TikTok</a></li>
+      </ul>
     </aside>
   </div>
 </section>
@@ -569,7 +592,7 @@ summary::after{transition:transform .25s}
       <h2>Three steps, two minutes</h2>
       <ol class="steps">
         <li><h3>Save the date</h3><p>Pick your calendar to add the year's sessions, or subscribe by email.</p></li>
-        <li><h3>Join online</h3><p>Open the join link on this page at 10:00 AM Eastern on the first Tuesday.</p></li>
+        <li><h3>Join online</h3><p>At 10:00 AM Eastern on the first Tuesday, open one of our channels: YouTube, X, Facebook, Instagram or TikTok. The links are at the top of this page.</p></li>
         <li><h3>Ask your questions</h3><p>Listen to the month's updates, then put your questions to Max and the hosts.</p></li>
       </ol>
     </div>
@@ -777,7 +800,7 @@ summary::after{transition:transform .25s}
   if (!calm && window.matchMedia && matchMedia('(hover: hover) and (pointer: fine)').matches) {
     next.addEventListener('pointermove', function (e) {
       // Hold the card still while the pointer is on a button or a mouse button is down, so clicks never miss.
-      if (e.buttons || (e.target.closest && e.target.closest('.btn'))) { next.style.transform = ''; return; }
+      if (e.buttons || (e.target.closest && e.target.closest('.btn,.watch a'))) { next.style.transform = ''; return; }
       var r = next.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
       next.style.transform = 'perspective(900px) rotateX(' + (-y * 6).toFixed(2) + 'deg) rotateY(' + (x * 8).toFixed(2) + 'deg)';
     });
@@ -842,7 +865,7 @@ summary::after{transition:transform .25s}
   'use strict';
 
   /* ---------- Settings: the only lines to edit ---------- */
-  var JOIN_URL = '';          // Link to the live session (Zoom, YouTube, X...). Empty = "link will be published here".
+  var JOIN_URL = '';          // Link to the live session (Zoom, YouTube, X...). Empty = the main button stays "Save my seat"; the channel links under it are always shown.
   var SIGNUP_ENDPOINT = 'https://script.google.com/macros/s/AKfycbzncBXFNuRV2k4OOnq6hs-bvRFg03SH1pW4ENNXPdRSv_qH0UvoMMciCRwZAV7Sdvd2tQ/exec';   // Web address of the Google sending script (see email-service/Code.gs). Empty = form is not connected.
   var DURATION_MIN = 60;      // Session length in minutes (used for the calendar entry and the "Live now" state).
   var SESSIONS = 12;          // How many monthly sessions the calendar invite covers (12 = a full year).
@@ -896,7 +919,6 @@ summary::after{transition:transform .25s}
 
   // Join link (only a secure https link is accepted)
   var joinOk = /^https:\/\//i.test(JOIN_URL);
-  if (joinOk) $('joinNote').textContent = 'The link opens the live session.';
 
   // Countdown / live state
   function setNum(id, v) { // change a countdown number and replay its little drop-in animation
@@ -911,6 +933,7 @@ summary::after{transition:transform .25s}
     $('nextCard').classList.toggle('live', live);
     $('nextLabel').textContent = live ? 'Live now' : 'Next session';
     $('count').hidden = live;
+    $('watchLabel').textContent = live ? 'Live now on' : 'Watch live on';
     if (joinOk && (live || ms < 30 * 60000)) {
       btn.href = JOIN_URL; btn.target = '_blank'; btn.rel = 'noopener noreferrer';
       btn.textContent = live ? 'Join the live session' : 'Join (starting soon)';

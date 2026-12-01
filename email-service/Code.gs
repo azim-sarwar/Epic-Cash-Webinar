@@ -8,7 +8,8 @@
  *
  * Emails are sent by the Google account that publishes ("deploys") this script. They show
  * CONFIG.SEND_FROM as the sender once that address is set up in that account's Gmail under
- * Settings > Accounts > "Send mail as". Until then they show the Google account's own address.
+ * Settings > Accounts > "Send mail as". If it is not set up there, no email is sent: nothing ever goes
+ * out under the Google account's own address.
  */
 
 /* ---------- Settings: the only lines to edit ---------- */
@@ -104,7 +105,15 @@ function handle_(e) {
       return { ok: false, error: 'busy' };
     }
 
-    sendInvite_(email, now);
+    // The address is saved even if the email cannot be sent (for example the sender address is no longer available),
+    // so nobody is lost: the row says the invite was not sent, and the page offers the calendar buttons instead.
+    let sent = true;
+    try { sendInvite_(email, now); } catch (err) { console.error(err); sent = false; }
+    if (!sent) {
+      if (row) sheet.getRange(row, 4).setValue('invite not sent: the email failed');
+      else sheet.appendRow([email, now, '', 'invite not sent: the email failed']);
+      return { ok: false, error: 'nomail' };
+    }
     props.setProperty(dayKey, String(sentToday + 1));
     if (row) {
       sheet.getRange(row, 3, 1, 2).setValues([[now, 'invite sent']]);
@@ -443,17 +452,15 @@ function sendInvite_(email, now) {
   if (CONFIG.REPLY_TO) options.replyTo = CONFIG.REPLY_TO;
 
   const from = sendFrom_();
-  if (from) {
-    // GmailApp is the only Apps Script mail service that can send as another address.
-    const gmailOptions = { from: from, htmlBody: options.htmlBody, name: options.name, attachments: options.attachments };
-    if (options.replyTo) gmailOptions.replyTo = options.replyTo;
-    GmailApp.sendEmail(options.to, options.subject, options.body, gmailOptions);
-  } else {
-    MailApp.sendEmail(options);
-  }
+  // No fallback to the Google account's own address: a subscriber must only ever see the Epic Cash address.
+  if (!from) throw new Error(CONFIG.SEND_FROM + ' is not a "Send mail as" address of this account, so the invite was not sent');
+  // GmailApp is the only Apps Script mail service that can send as another address.
+  const gmailOptions = { from: from, htmlBody: options.htmlBody, name: options.name, attachments: options.attachments };
+  if (options.replyTo) gmailOptions.replyTo = options.replyTo;
+  GmailApp.sendEmail(options.to, options.subject, options.body, gmailOptions);
 }
 
-/** CONFIG.SEND_FROM if this Google account is allowed to send as it, otherwise '' (send as the account itself). */
+/** CONFIG.SEND_FROM if this Google account is allowed to send as it, otherwise '' (the email is then not sent). */
 function sendFrom_() {
   const wanted = String(CONFIG.SEND_FROM || '').toLowerCase();
   if (!wanted) return '';

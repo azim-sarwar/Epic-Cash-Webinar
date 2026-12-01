@@ -1039,6 +1039,9 @@ summary::after{transition:transform .25s}
         finish('Please enter a valid email address.', 'err', false, false);
       } else if (res && res.error === 'busy') {
         finish('You are on the list, but invite emails have reached today’s limit. Add the sessions with the button below.', 'info', true, true);
+      } else if (res && res.error === 'nomail') {
+        // saved on the list, but the invite email could not be sent (it is only ever sent from the Epic Cash address)
+        finish('You are on the list, but the invite email could not be sent just now. Add the sessions with the button below.', 'info', true, true);
       } else throw new Error('refused');
     }).catch(secondRoute);
   });

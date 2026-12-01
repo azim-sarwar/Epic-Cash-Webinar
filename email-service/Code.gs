@@ -31,6 +31,7 @@ const CONFIG = {
   // Do NOT put info@epiccashnetwork.com here: it is another name for that same account, so Gmail files the alert under Sent and it never shows in the inbox.
   CONSULT_NOTIFY: '',
   CONSULT_DAILY_CAP: 40, // most requests accepted per day, so the form cannot be used to flood the inbox
+  CONSULT_CONFIRM_HOURS: 24, // the visitor's confirmation email goes to the same address at most once in this many hours
 };
 /* ------------------------------------------------------ */
 
@@ -132,6 +133,69 @@ function cleanText_(value, max) {
   return t;
 }
 
+/** The name, if it is a plain name (letters, spaces, hyphens, apostrophes). Anything else, such as a link or a slogan, is not used in the greeting. */
+function safeGreetingName_(name) {
+  const n = String(name || '').replace(/^'/, '').trim();
+  return /^[\p{L}][\p{L} '\-]{1,39}$/u.test(n) ? n : '';
+}
+
+/**
+ * Emails the visitor a confirmation that their consulting request arrived. Sent from CONFIG.SEND_FROM when Gmail allows it.
+ * Only fixed wording goes in, plus their name (if it is a plain name), the choice they picked from the list, and the time.
+ * The message they typed is never included, so the form cannot be used to send a stranger someone else's text or links.
+ */
+function sendConsultConfirmation_(email, name, topic, now) {
+  const hello = safeGreetingName_(name);
+  const when = Utilities.formatDate(now, 'UTC', "d MMMM yyyy 'at' HH:mm 'UTC'");
+  const next = 'Romain will contact you shortly by email, at this address, to confirm the programme suits you and to propose a time. There is nothing to pay before then.';
+  const safety = 'Romain will never ask for your recovery phrase or a password, and will never send you an unexpected message asking for payment.';
+  const notYou = 'If you did not make this request, someone typed your address by mistake and you can ignore this email.';
+  const legal = 'Education and practical guidance only. Nothing in this email or in the sessions is financial advice.';
+  const text = [
+    'Hello' + (hello ? ' ' + hello : '') + ',',
+    '',
+    'Thank you for your request for private Epic Cash consulting with Romain Daniellou. We have received it.',
+    '',
+    'What you asked for: ' + topic,
+    'Received: ' + when,
+    'Your message, if you wrote one, was received with it.',
+    '',
+    'WHAT HAPPENS NEXT',
+    next,
+    '',
+    'FOR YOUR SAFETY',
+    safety,
+    '',
+    notYou,
+    '',
+    'Epic Cash Consulting',
+    'https://consult.epiccashnetwork.com',
+    '',
+    legal
+  ].join('\n');
+  const esc = function (t) { return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); };
+  const html =
+    '<div style="font-family:Segoe UI,Arial,sans-serif;font-size:16px;line-height:1.6;color:#1a1a1a;max-width:560px">' +
+    '<h2 style="margin:0 0 8px">We received your consulting request</h2>' +
+    '<p>Hello' + (hello ? ' ' + esc(hello) : '') + ',</p>' +
+    '<p>Thank you for your request for private Epic Cash consulting with Romain Daniellou. We have received it.</p>' +
+    '<p><b>What you asked for:</b> ' + esc(topic) + '<br><b>Received:</b> ' + when + '<br>Your message, if you wrote one, was received with it.</p>' +
+    '<h3 style="margin:20px 0 6px">What happens next</h3><p>' + next + '</p>' +
+    '<h3 style="margin:20px 0 6px">For your safety</h3><p>' + safety + '</p>' +
+    '<p style="font-size:13px;color:#666">' + notYou + '<br>' +
+    'Epic Cash Consulting &middot; <a href="https://consult.epiccashnetwork.com" style="color:#c98a3e">consult.epiccashnetwork.com</a><br>' + legal + '</p>' +
+    '</div>';
+  const subject = 'We received your consulting request';
+  const from = sendFrom_();
+  if (from) {
+    GmailApp.sendEmail(email, subject, text, { from: from, htmlBody: html, name: 'Epic Cash Consulting' });
+  } else {
+    const options = { to: email, subject: subject, body: text, htmlBody: html, name: 'Epic Cash Consulting' };
+    if (CONFIG.SEND_FROM) options.replyTo = CONFIG.SEND_FROM;
+    MailApp.sendEmail(options);
+  }
+}
+
 /** 2 -> "2nd", 3 -> "3rd", 4 -> "4th", 11 -> "11th", 22 -> "22nd". */
 function ordinal_(n) {
   const tens = n % 100, units = n % 10;
@@ -170,20 +234,27 @@ function handleConsult_(body) {
       // a brand-new Google Sheet has one empty tab: use it rather than leaving it empty beside the real one
       if (book.getSheets().length === 1 && first.getLastRow() === 0) { sheet = first; sheet.setName(CONFIG.CONSULT_SHEET); }
       else sheet = book.insertSheet(CONFIG.CONSULT_SHEET);
-      sheet.appendRow(['Received', 'Name', 'Email', 'Wants', 'Message', 'Status']);
+      sheet.appendRow(['Received', 'Name', 'Email', 'Wants', 'Message', 'Status', 'Confirmation email']);
       sheet.setFrozenRows(1);
     }
+    if (!sheet.getRange(1, 7).getValue()) sheet.getRange(1, 7).setValue('Confirmation email'); // a sheet made before this column existed
     // Has this email address written before? Nothing is removed or merged: a repeat is saved like any other and flagged in Status.
-    let earlier = 0;
+    let earlier = 0, confirmedRecently = false;
     const lastRow = sheet.getLastRow();
     if (lastRow > 1) {
-      const emails = sheet.getRange(2, 3, lastRow - 1, 1).getValues();
-      for (let i = 0; i < emails.length; i++) if (String(emails[i][0]).trim().toLowerCase() === email) earlier++;
+      const rows = sheet.getRange(2, 1, lastRow - 1, 7).getValues();
+      for (let i = 0; i < rows.length; i++) {
+        if (String(rows[i][2]).trim().toLowerCase() !== email) continue;
+        earlier++;
+        const sent = rows[i][6]; // a date in the last column = a confirmation email went to this address at that moment
+        if (Object.prototype.toString.call(sent) === '[object Date]' && now.getTime() - sent.getTime() < CONFIG.CONSULT_CONFIRM_HOURS * 3600000) confirmedRecently = true;
+      }
     }
     let status = 'new';
     if (earlier) status += ' (' + ordinal_(earlier + 1) + ' request from this email)';
     if (fellBack) status += ' (saved in the subscribers sheet: the consulting sheet could not be opened)';
-    sheet.appendRow([now, name, email, topic, message, status]);
+    sheet.appendRow([now, name, email, topic, message, status, '']);
+    const rowNo = sheet.getLastRow();
     props.setProperty(dayKey, String(today + 1));
 
     // Plain text only, so nothing the visitor typed can be shown as a link or a picture in the email.
@@ -204,9 +275,19 @@ function handleConsult_(body) {
       MailApp.sendEmail({ to: CONFIG.CONSULT_NOTIFY || Session.getEffectiveUser().getEmail(), replyTo: email, name: 'Epic Cash Consulting', subject: 'New consulting request: ' + name, body: text });
     } catch (err) {
       console.error(err); // the request is already saved in the sheet, so it is not lost if the email fails
-      sheet.getRange(sheet.getLastRow(), 6).setValue(status + ' (notice email failed)');
+      sheet.getRange(rowNo, 6).setValue(status + ' (notice email failed)');
     }
-    return { ok: true, kind: 'consult' };
+
+    // Confirmation to the visitor, from the Epic Cash address. At most one per address in CONSULT_CONFIRM_HOURS, so the
+    // form cannot be used to fill a stranger's inbox. The request itself is always saved and always alerts us.
+    let confirmed = false, note = '';
+    if (confirmedRecently) note = 'not sent: one already went to this address in the last ' + CONFIG.CONSULT_CONFIRM_HOURS + ' hours';
+    else {
+      try { sendConsultConfirmation_(email, name, topic, now); confirmed = true; }
+      catch (err) { console.error(err); note = 'not sent: the email failed'; }
+    }
+    sheet.getRange(rowNo, 7).setValue(confirmed ? now : note);
+    return { ok: true, kind: 'consult', confirmed: confirmed };
   } finally {
     lock.releaseLock();
   }

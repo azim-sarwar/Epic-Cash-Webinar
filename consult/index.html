@@ -563,7 +563,7 @@ main{position:relative;z-index:1;overflow-x:clip}
       <p class="muted">Send a short note. There is nothing to pay on this page.</p>
       <ol class="steps">
         <li><h3>Send your request</h3><p>Your name, your email and a line or two about what you need.</p></li>
-        <li><h3>Romain replies by email</h3><p>He confirms the programme suits you and proposes a time.</p></li>
+        <li><h3>Romain replies by email</h3><p>You get a confirmation email straight away. Romain then confirms the programme suits you and proposes a time.</p></li>
         <li><h3>You start</h3><p>Payment and dates are agreed with Romain directly, before the first session.</p></li>
       </ol>
     </div>
@@ -770,7 +770,10 @@ main{position:relative;z-index:1;overflow-x:clip}
       return r.json();
     }).then(function (res) {
       // "kind" proves the reply came from the part of the script that handles consulting requests.
-      if (res && res.ok && res.kind === 'consult') finish('Thank you. Your request has reached Romain, and he will reply by email.', 'ok', true);
+      // "confirmed" = a confirmation email was sent to the visitor (at most one a day per address).
+      if (res && res.ok && res.kind === 'consult') finish(res.confirmed
+        ? 'Thank you. Your request has reached Romain. A confirmation email is on its way to you (check your spam folder too), and he will contact you shortly.'
+        : 'Thank you. Your request has reached Romain, and he will contact you shortly by email.', 'ok', true);
       else if (res && res.error === 'email') finish('Please enter a valid email address.', 'err', false);
       else if (res && res.error === 'name') finish('Please enter your name.', 'err', false);
       else if (res && res.error === 'busy') finish('Many requests have come in today. Please try again tomorrow.', 'info', false);

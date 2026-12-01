@@ -33,8 +33,8 @@ const CONFIG = {
   // account's own address. If SEND_FROM stops being a "Send mail as" address of that account, the emails are not sent at all
   // (the request is still saved, and the sheet says the email failed) rather than going out under the personal address.
   CONSULT_NOTIFY: 'info@epiccashnetwork.com',
-  CONSULT_DAILY_CAP: 40, // requests per day that get emails (the alert and the confirmation); later ones that day are still saved, without emails
-  CONSULT_DAILY_HARD_CAP: 300, // requests per day that are saved at all; beyond this the form refuses until the next day (the day changes at midnight UTC)
+  CONSULT_DAILY_CAP: 100, // requests per day that get emails (the alert and the confirmation); later ones that day are still saved, without emails
+  CONSULT_DAILY_HARD_CAP: 1000, // requests per day that are saved at all; beyond this the form refuses until the next day (the day changes at midnight UTC)
   CONSULT_CONFIRM_HOURS: 24, // the visitor's confirmation email goes to the same address at most once in this many hours
 };
 /* ------------------------------------------------------ */

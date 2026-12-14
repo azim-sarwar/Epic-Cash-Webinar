@@ -36,13 +36,21 @@ a:hover{color:#fff}
 .skip{position:absolute;left:-9999px}
 .skip:focus{left:16px;top:16px;background:var(--gold);color:#000;padding:10px 14px;border-radius:8px;z-index:30}
 
-h1,h2,h3{line-height:1.15;margin:0 0 .5em;letter-spacing:-.01em;text-wrap:balance}
-h1{font-size:clamp(2.1rem,5vw,3.5rem);font-weight:800}
-h2{font-size:clamp(1.6rem,3.4vw,2.3rem);font-weight:750}
-h3{font-size:1.15rem;font-weight:700}
+/* Headlines follow the finalised boat-day flyer: a regular-weight serif, with the gold phrase in italics */
+h1,h2,h3{line-height:1.15;margin:0 0 .5em;text-wrap:balance}
+h1,h2{font-family:Georgia,"Times New Roman",serif;font-weight:400}
+h1{font-size:clamp(2.3rem,5.2vw,3.9rem);line-height:1.1}
+h2{font-size:clamp(1.75rem,3.6vw,2.6rem)}
+h3{font-size:1.15rem;font-weight:650;letter-spacing:-.005em}
+h1 .gold,h2 .gold{font-style:italic;padding-right:.1em}
 p{margin:0 0 1em}
 .gold{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
-.eyebrow{display:inline-block;font-size:.8rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-bottom:14px}
+.eyebrow{display:inline-block;font-size:.78rem;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:var(--gold);margin-bottom:16px}
+/* Centred labels carry a thin gold rule on each side, as on the flyer; the rules draw outward when the heading arrives */
+.center .eyebrow{display:flex;align-items:center;justify-content:center;gap:16px}
+.center .eyebrow::before,.center .eyebrow::after{content:"";width:56px;height:1px;background:var(--gold-deep);transition:transform .9s var(--ease) .25s}
+.center .eyebrow::before{transform-origin:100% 50%}.center .eyebrow::after{transform-origin:0 50%}
+.js .reveal:not(.in) .eyebrow::before,.js .reveal:not(.in) .eyebrow::after{transform:scaleX(0)}
 .muted{color:var(--muted)}
 .small{font-size:.88rem}
 .lead{font-size:1.12rem;color:var(--muted);max-width:62ch}
@@ -61,8 +69,9 @@ header{position:sticky;top:0;z-index:5;background:rgba(4,17,14,.88);-webkit-back
 @keyframes logo-sway{0%,100%{transform:translateY(0) rotateY(-24deg)}50%{transform:translateY(-2px) rotateY(24deg)}}
 @keyframes logo-spin{from{transform:rotateY(0)}to{transform:rotateY(360deg)}}
 .tag{margin-left:12px;padding-left:12px;border-left:1px solid #33564a;color:var(--muted);font-size:.7rem;font-weight:700;letter-spacing:.24em;text-transform:uppercase}
-.nav{display:flex;gap:22px}
-.nav a{color:var(--muted);text-decoration:none;font-size:.95rem;font-weight:600}
+.nav{display:flex;gap:20px}
+.nav a{color:var(--muted);text-decoration:none;font-size:.95rem;font-weight:600;white-space:nowrap}
+@media (max-width:1080px){.tag{display:none}}
 .nav a:hover{color:var(--gold)}
 .nav-toggle{display:none;background:none;border:1px solid #33564a;color:var(--text);border-radius:10px;width:42px;height:40px;align-items:center;justify-content:center;cursor:pointer}
 
@@ -96,7 +105,7 @@ section{padding:72px 0;position:relative}
 .chips b{color:var(--gold)}
 .cta-row{display:flex;flex-wrap:wrap;gap:12px}
 /* On wide screens the photo runs a little past the text column (110px at most), so it balances the headline without taking over */
-.float{position:relative;perspective:1100px;animation:rise .9s var(--ease) .25s backwards;margin-right:clamp(-110px,calc((var(--max) - 100vw) / 2 + 4px),0px)}
+.float{position:relative;perspective:1100px;animation:rise .9s var(--ease) .25s backwards;margin-right:clamp(-110px,calc((var(--max) - 100vw) / 2 + 4px),0px);translate:0 calc(var(--sy,0) * .07px)}
 .float-in{border-radius:22px;overflow:hidden;border:1px solid rgba(246,212,113,.45);box-shadow:0 30px 70px rgba(0,0,0,.55);transform-origin:50% 100%;animation:bob 7s ease-in-out infinite}
 .float-in img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;object-position:66% 50%}
 @keyframes bob{0%,100%{transform:translateY(0) rotate(-.7deg) rotateY(-5deg)}50%{transform:translateY(-10px) rotate(.7deg) rotateY(5deg)}}
@@ -107,7 +116,7 @@ section{padding:72px 0;position:relative}
 .wave.w2{opacity:.6;animation-duration:27s;animation-direction:reverse;height:78%}
 .wave.w3{animation-duration:19s;height:54%}
 @keyframes wave{to{transform:translateX(-50%)}}
-.paused .wave,.paused .float-in,.paused .pass-in,.paused .halo,.paused .ring,.paused .spark,.paused .ticket::after{animation-play-state:paused}
+.paused .wave,.paused .float-in,.paused .glide-photo img,.paused .pass-in,.paused .halo,.paused .ring,.paused .spark,.paused .ticket::after{animation-play-state:paused}
 
 /* ---------- The three ideas: icons that draw themselves ---------- */
 /* The lines are picked by the class "ln", not by their pathLength attribute: Chrome does not redraw them reliably when picked by that attribute. */
@@ -169,8 +178,17 @@ section{padding:72px 0;position:relative}
 .deck-head h3,.deck-head p{margin:0}
 .shots{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
 .shot .tilt-in{border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);box-shadow:0 18px 40px rgba(0,0,0,.45);height:100%}
-.shot img{display:block;width:100%;height:100%;aspect-ratio:3/2;object-fit:cover}
+.shot img{display:block;width:100%;height:100%;aspect-ratio:3/2;object-fit:cover;transition:transform 1.4s var(--ease)}
+@media (hover:hover){.shot:hover img{transform:scale(1.07)}}
 
+/* Closing invitation: the yacht seen from above glides slowly, its edges fading into the page (the picture from the flyer) */
+.glide{padding-bottom:0;overflow:hidden}
+.glide-photo{position:relative;max-width:1100px;height:clamp(220px,34vw,400px);margin:34px auto 0;overflow:hidden}
+.glide-photo img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 52%;transform:scale(1.12) translateX(-3%);animation:glide 26s ease-in-out infinite alternate}
+@keyframes glide{to{transform:scale(1.12) translateX(3%)}}
+.glide-photo::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,var(--bg),transparent 18%,transparent 82%,var(--bg)),linear-gradient(180deg,var(--bg),transparent 26%,transparent 80%,var(--bg))}
+.glide .facts{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 22px;list-style:none;padding:0;margin:0 0 26px;color:var(--muted);font-size:.82rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase}
+.glide .facts b{color:var(--gold)}
 /* Host */
 .host{display:grid;grid-template-columns:150px 1fr;gap:26px;align-items:center}
 .host img{width:150px;height:150px;border-radius:50%;object-fit:cover;border:2px solid var(--gold)}
@@ -345,7 +363,7 @@ main{overflow-x:clip}
   <div class="wrap hero-grid">
     <div>
       <span class="eyebrow">Private boat days &middot; Miami &middot; 2027</span>
-      <h1>A day on the water with founders who are <span class="gold">rethinking money</span></h1>
+      <h1>A day on the water with founders <span class="gold">rethinking&nbsp;money</span></h1>
       <p class="lead">A small private gathering on a yacht in Miami, hosted by Romain Daniellou. Business owners only, an afternoon on the bay, and a straight conversation about money that cannot be printed, watched or frozen.</p>
       <ul class="chips">
         <li><b>$400</b> per person</li>
@@ -405,7 +423,7 @@ main{overflow-x:clip}
   <div class="wrap grid-2">
     <div class="reveal">
       <span class="eyebrow">Who is on board</span>
-      <h2>Everyone on the boat has built a seven-figure business</h2>
+      <h2>Everyone on the boat has built a seven&#8209;figure business</h2>
       <p class="muted">The value of the day is the room. To keep it at one level, a seat is confirmed only after you show proof that your business makes at least seven figures in revenue.</p>
       <ul class="checks">
         <li>Minimum: <strong>$1,000,000</strong> in revenue. There are no exceptions.</li>
@@ -576,6 +594,21 @@ main{overflow-x:clip}
     </div>
   </div>
 </section>
+
+<section class="glide" id="aboard">
+  <div class="wrap center reveal">
+    <span class="eyebrow">Epic Cash boat days &middot; 2027</span>
+    <h2>Come curious. <span class="gold">Leave sovereign.</span></h2>
+    <p class="lead">Freedom starts with your money. Join a small group of business owners for an afternoon on the water in Miami.</p>
+    <ul class="facts">
+      <li><b>$400</b> per person</li>
+      <li>Proof of <b>7 figures</b> in revenue</li>
+      <li>Next date: <b data-next-date>announced soon</b></li>
+    </ul>
+    <a class="btn btn-primary" href="#request">Request a seat</a>
+  </div>
+  <div class="glide-photo" aria-hidden="true"><img src="/assets/boat-out-2.jpg" alt="" width="1045" height="696" loading="lazy"></div>
+</section>
 </main>
 
 <footer>
@@ -656,7 +689,7 @@ var REQUEST_ENDPOINT = '';
     var rest = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) { en.target.classList.toggle('paused', !en.isIntersecting); });
     });
-    ['hero', 'seat'].forEach(function (id) { rest.observe(document.getElementById(id)); });
+    ['hero', 'seat', 'aboard'].forEach(function (id) { rest.observe(document.getElementById(id)); });
     // The phone price bar steps aside while the form is on screen
     var dock = document.getElementById('dock');
     new IntersectionObserver(function (entries) { dock.classList.toggle('away', entries[0].isIntersecting); }, { threshold: 0.15 }).observe(document.getElementById('request'));
@@ -668,6 +701,7 @@ var REQUEST_ENDPOINT = '';
     ticking = false;
     var max = root.scrollHeight - window.innerHeight;
     bar.style.transform = 'scaleX(' + (max > 0 ? Math.min(1, window.scrollY / max) : 0) + ')';
+    if (!calm && window.scrollY < 1400) root.style.setProperty('--sy', window.scrollY.toFixed(0)); // the hero photo drifts slower than the page
   }
   window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
   onScroll();

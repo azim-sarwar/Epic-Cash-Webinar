@@ -116,7 +116,7 @@ section{padding:72px 0;position:relative}
 .wave.w2{opacity:.6;animation-duration:27s;animation-direction:reverse;height:78%}
 .wave.w3{animation-duration:19s;height:54%}
 @keyframes wave{to{transform:translateX(-50%)}}
-.paused .wave,.paused .float-in,.paused .glide-photo img,.paused .pass-in,.paused .halo,.paused .ring,.paused .spark,.paused .ticket::after{animation-play-state:paused}
+.paused .wave,.paused .float-in,.paused .pass-in,.paused .halo,.paused .ring,.paused .spark,.paused .ticket::after{animation-play-state:paused}
 
 /* ---------- The three ideas: icons that draw themselves ---------- */
 /* The lines are picked by the class "ln", not by their pathLength attribute: Chrome does not redraw them reliably when picked by that attribute. */
@@ -181,12 +181,7 @@ section{padding:72px 0;position:relative}
 .shot img{display:block;width:100%;height:100%;aspect-ratio:3/2;object-fit:cover;transition:transform 1.4s var(--ease)}
 @media (hover:hover){.shot:hover img{transform:scale(1.07)}}
 
-/* Closing invitation: the yacht seen from above glides slowly, its edges fading into the page (the picture from the flyer) */
-.glide{padding-bottom:0;overflow:hidden}
-.glide-photo{position:relative;max-width:1100px;height:clamp(220px,34vw,400px);margin:34px auto 0;overflow:hidden}
-.glide-photo img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 52%;transform:scale(1.12) translateX(-3%);animation:glide 26s ease-in-out infinite alternate}
-@keyframes glide{to{transform:scale(1.12) translateX(3%)}}
-.glide-photo::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,var(--bg),transparent 18%,transparent 82%,var(--bg)),linear-gradient(180deg,var(--bg),transparent 26%,transparent 80%,var(--bg))}
+/* Closing invitation */
 .glide .facts{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 22px;list-style:none;padding:0;margin:0 0 26px;color:var(--muted);font-size:.82rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase}
 .glide .facts b{color:var(--gold)}
 /* Host */
@@ -607,7 +602,6 @@ main{overflow-x:clip}
     </ul>
     <a class="btn btn-primary" href="#request">Request a seat</a>
   </div>
-  <div class="glide-photo" aria-hidden="true"><img src="/assets/boat-out-2.jpg" alt="" width="1045" height="696" loading="lazy"></div>
 </section>
 </main>
 
@@ -689,7 +683,7 @@ var REQUEST_ENDPOINT = '';
     var rest = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) { en.target.classList.toggle('paused', !en.isIntersecting); });
     });
-    ['hero', 'seat', 'aboard'].forEach(function (id) { rest.observe(document.getElementById(id)); });
+    ['hero', 'seat'].forEach(function (id) { rest.observe(document.getElementById(id)); });
     // The phone price bar steps aside while the form is on screen
     var dock = document.getElementById('dock');
     new IntersectionObserver(function (entries) { dock.classList.toggle('away', entries[0].isIntersecting); }, { threshold: 0.15 }).observe(document.getElementById('request'));

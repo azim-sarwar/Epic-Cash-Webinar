@@ -109,14 +109,29 @@ section{padding:72px 0;position:relative}
 .paused .wave,.paused .float-in,.paused .pass-in{animation-play-state:paused}
 
 /* ---------- The three ideas: icons that draw themselves ---------- */
-.draw{width:64px;height:64px;margin-bottom:14px;color:var(--gold)}
+/* The lines are picked by the class "ln", not by their pathLength attribute: Chrome does not redraw them reliably when picked by that attribute. */
+.idea{text-align:center;padding:34px 24px 28px;overflow:hidden}
+.idea::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:var(--grad);opacity:.85}
+/* A gold-rimmed disc, lit from the top left like the boarding pass; it turns to face the reader when the card arrives */
+.medal{width:96px;height:96px;margin:0 auto 18px;border-radius:50%;display:grid;place-items:center;
+  background:radial-gradient(circle at 32% 26%,#1d5444,#0a241c 70%);
+  box-shadow:0 0 0 2px #c98a3e,0 0 0 3px rgba(246,212,113,.55),0 16px 30px rgba(0,0,0,.5),inset 0 2px 6px rgba(255,255,255,.14),inset 0 -8px 14px rgba(0,0,0,.4);
+  transition:transform 1s var(--ease) calc(var(--d,0s) + .1s)}
+.js .reveal:not(.in) .medal{transform:perspective(600px) rotateY(-110deg)}
+.idea:hover .medal{transform:perspective(600px) rotateY(16deg) translateY(-3px);transition-duration:.4s;transition-delay:0s}
+.kicker{display:block;font-size:.72rem;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:8px}
+.idea h3{font-size:1.3rem}
+.draw{width:54px;height:54px;color:var(--gold)}
 .draw *{fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 .draw text{fill:currentColor;stroke:none;font:700 13px "Segoe UI",system-ui,sans-serif}
-.js .draw [pathLength]{stroke-dasharray:1;transition:stroke-dashoffset 1.3s var(--ease) calc(var(--d,0s) + .25s)}
-.js .reveal:not(.in) .draw [pathLength]{stroke-dashoffset:1}
-.js .draw text{transition:opacity .5s ease calc(var(--d,0s) + 1.1s)}
+.js .draw .ln{stroke-dasharray:1;transition:stroke-dashoffset 1.3s var(--ease) calc(var(--d,0s) + .6s)}
+.js .reveal:not(.in) .draw .ln{stroke-dashoffset:1}
+.js .reveal.in .draw .ln{stroke-dashoffset:0}
+.js .draw text{transition:opacity .5s ease calc(var(--d,0s) + 1.4s)}
 .js .reveal:not(.in) .draw text{opacity:0}
-.quiet{margin:34px auto 0;text-align:center;font-family:Georgia,"Times New Roman",serif;font-style:italic;font-size:1.25rem}
+.quiet{margin:38px auto 0;text-align:center;display:flex;align-items:center;justify-content:center;gap:18px;font-family:Georgia,"Times New Roman",serif;font-style:italic;font-size:1.25rem}
+.quiet::before,.quiet::after{content:"";flex:0 1 90px;height:1px;background:linear-gradient(90deg,transparent,var(--gold-deep))}
+.quiet::after{transform:scaleX(-1)}
 
 /* ---------- Who is on board: the seven-figure rule ---------- */
 .rule{position:relative;text-align:center;padding:38px 26px 34px}
@@ -327,18 +342,21 @@ main{overflow-x:clip}
       <p class="lead">Epic Cash is digital cash built on three ideas. The boat day is where they are explained in plain language, face to face, with time for your questions.</p>
     </div>
     <div class="grid-3">
-      <div class="card reveal">
-        <svg class="draw" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="26" pathLength="1"/><circle cx="32" cy="32" r="19" pathLength="1" stroke-dasharray="1"/><text x="32" y="36.500" text-anchor="middle">21M</text></svg>
+      <div class="card idea reveal">
+        <div class="medal"><svg class="draw" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="27" class="ln" pathLength="1"/><path class="ln" pathLength="1" d="M14 44h36"/><text x="32" y="36" text-anchor="middle">21M</text></svg></div>
+        <span class="kicker">01 &middot; Supply</span>
         <h3>No debasement</h3>
         <p>A fixed supply of 21 million that nobody can print more of.</p>
       </div>
-      <div class="card reveal">
-        <svg class="draw" viewBox="0 0 64 64" aria-hidden="true"><path pathLength="1" d="M6 32c7-11 16-16 26-16s19 5 26 16c-7 11-16 16-26 16S13 43 6 32Z"/><circle cx="32" cy="32" r="8" pathLength="1"/><path pathLength="1" d="M12 54 52 10"/></svg>
+      <div class="card idea reveal">
+        <div class="medal"><svg class="draw" viewBox="0 0 64 64" aria-hidden="true"><path class="ln" pathLength="1" d="M6 32c7-11 16-16 26-16s19 5 26 16c-7 11-16 16-26 16S13 43 6 32Z"/><circle cx="32" cy="32" r="8" class="ln" pathLength="1"/><path class="ln" pathLength="1" d="M12 54 52 10"/></svg></div>
+        <span class="kicker">02 &middot; Privacy</span>
         <h3>No surveillance</h3>
         <p>Private by design, so your finances stay yours.</p>
       </div>
-      <div class="card reveal">
-        <svg class="draw" viewBox="0 0 64 64" aria-hidden="true"><rect x="12" y="28" width="34" height="26" rx="5" pathLength="1"/><path pathLength="1" d="M38 28v-8a10 10 0 0 1 20 0v4"/><path pathLength="1" d="M29 38v7"/></svg>
+      <div class="card idea reveal">
+        <div class="medal"><svg class="draw" viewBox="0 0 64 64" aria-hidden="true"><rect x="12" y="28" width="34" height="26" rx="5" class="ln" pathLength="1"/><path class="ln" pathLength="1" d="M38 28v-8a10 10 0 0 1 20 0v4"/><path class="ln" pathLength="1" d="M29 38v7"/></svg></div>
+        <span class="kicker">03 &middot; Control</span>
         <h3>No restriction</h3>
         <p>You hold it yourself, with no gatekeeper and no permission needed.</p>
       </div>

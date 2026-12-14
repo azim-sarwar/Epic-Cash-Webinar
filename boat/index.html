@@ -153,13 +153,14 @@ section{padding:72px 0;position:relative}
 .checks li::after{content:"";position:absolute;left:6px;top:.52em;width:8px;height:5px;border-left:2px solid #120d02;border-bottom:2px solid #120d02;transform:rotate(-45deg)}
 
 /* ---------- How it works: a route the boat sails along ---------- */
-.route{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:56px;counter-reset:st}
+.route{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:66px;counter-reset:st}
 .track{position:absolute;left:12.5%;right:12.5%;top:19px;height:2px;background:#2b4d41}
 .track::after{content:"";position:absolute;inset:0;background:var(--grad);transform-origin:0 50%;transition:transform 2.6s var(--ease) .3s}
 .js .route:not(.in) .track::after{transform:scaleX(0)}
 .sail{position:absolute;inset:0;transition:transform 2.6s var(--ease) .3s;transform:translateX(100%)}
 .js .route:not(.in) .sail{transform:translateX(0)}
-.sail svg{position:absolute;left:-19px;top:-33px;width:38px;height:30px;fill:var(--gold)}
+/* The boat rides just above the numbered circles (they are 40px tall, centred on the line), so it never slips behind one */
+.sail svg{position:absolute;left:-19px;top:-53px;width:38px;height:30px;fill:var(--gold)}
 .stop{position:relative;text-align:center;padding-top:58px}
 .stop::before{counter-increment:st;content:counter(st);position:absolute;left:50%;top:0;margin-left:-20px;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-weight:800;background:var(--bg);border:2px solid var(--gold);color:var(--gold);z-index:1}
 .stop p{color:var(--muted);margin:0}

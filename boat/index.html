@@ -163,9 +163,11 @@ section{padding:72px 0;position:relative}
 .tilt{perspective:900px}
 .tilt-in{transform:rotateX(calc(var(--ry,0) * 1deg)) rotateY(calc(var(--rx,0) * 1deg));transition:transform .5s var(--ease);will-change:transform}
 .tilt.live .tilt-in{transition:transform .08s linear}
-.shots{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:18px;margin-top:34px}
+.deck-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px;margin:38px 0 14px;padding-left:14px;border-left:3px solid var(--gold)}
+.deck-head h3,.deck-head p{margin:0}
+.shots{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
 .shot .tilt-in{border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);box-shadow:0 18px 40px rgba(0,0,0,.45);height:100%}
-.shot img{display:block;width:100%;height:100%;min-height:220px;object-fit:cover}
+.shot img{display:block;width:100%;height:100%;aspect-ratio:3/2;object-fit:cover}
 
 /* Host */
 .host{display:grid;grid-template-columns:150px 1fr;gap:26px;align-items:center}
@@ -239,8 +241,9 @@ main{overflow-x:clip}
   .nav.open{display:flex}
   .nav a{padding:12px 0;border-bottom:1px solid var(--line)}
   .nav-toggle{display:inline-flex}
-  .shots{grid-template-columns:1fr 1fr}
-  .shots .shot:first-child{grid-column:1/-1}
+  /* on phones and tablets each group is one row you swipe sideways */
+  .shots{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:min(78vw,420px);overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:-20px;padding:4px 20px 14px;scrollbar-width:thin}
+  .shot{scroll-snap-align:center}
   /* the route turns upright: the line and the boat run down the left side */
   .route{grid-template-columns:1fr;gap:26px;margin-top:36px}
   .track{left:19px;right:auto;top:20px;bottom:40px;width:2px;height:auto}
@@ -408,14 +411,26 @@ main{overflow-x:clip}
     <div class="center reveal">
       <span class="eyebrow">The boat</span>
       <h2>A private yacht on the bay</h2>
-      <p class="lead">Open decks, room to sit and talk, and the Miami skyline behind you.</p>
+      <p class="lead">Room to sit and talk on three levels: a salon inside, a covered deck at the back and an open deck on top.</p>
     </div>
+    <div class="deck-head reveal"><h3>Outside</h3><p class="muted">A flybridge motor yacht with teak decks and a swim platform at the stern.</p></div>
     <div class="shots">
-      <div class="shot tilt reveal"><div class="tilt-in"><img src="/assets/boat-yacht-1.jpg" alt="A white motor yacht with a covered upper deck on calm water, the Miami skyline on the horizon" width="1061" height="547" loading="lazy"></div></div>
-      <div class="shot tilt reveal"><div class="tilt-in"><img src="/assets/boat-yacht-2.jpg" alt="The same yacht seen from the front quarter under a blue sky" width="1061" height="708" loading="lazy"></div></div>
-      <div class="shot tilt reveal"><div class="tilt-in"><img src="/assets/boat-yacht-3.jpg" alt="The yacht seen from the bow, with its sun deck and the city behind" width="1061" height="679" loading="lazy"></div></div>
+      <div class="shot tilt reveal"><div class="tilt-in"><img src="/assets/boat-out-1.jpg" alt="The yacht from behind, showing the teak swim platform and the covered rear deck" width="1045" height="545" loading="lazy"></div></div>
+      <div class="shot tilt reveal"><div class="tilt-in"><img src="/assets/boat-out-2.jpg" alt="The yacht seen from directly above, under way on green water" width="1045" height="696" loading="lazy"></div></div>
+      <div class="shot tilt reveal"><div class="tilt-in"><img src="/assets/boat-out-3.jpg" alt="The bow of the yacht with its teak deck and sun pad, apartment buildings on the shore behind" width="1045" height="688" loading="lazy"></div></div>
     </div>
-    <p class="small muted center" style="margin:16px 0 0">The boat for each date is confirmed when the date is announced.</p>
+    <div class="deck-head reveal"><h3>Inside</h3><p class="muted">A bright salon with sofas on both sides, a dining table and a galley, and windows all round.</p></div>
+    <div class="shots">
+      <div class="shot tilt reveal"><div class="tilt-in"><img src="/assets/boat-in-1.jpg" alt="The salon: cream sofas on both sides, a wooden floor and wide windows" width="1026" height="567" loading="lazy"></div></div>
+      <div class="shot tilt reveal"><div class="tilt-in"><img src="/assets/boat-in-2.jpg" alt="The salon seen from the side, with the helm station beyond" width="1026" height="681" loading="lazy"></div></div>
+      <div class="shot tilt reveal"><div class="tilt-in"><img src="/assets/boat-in-3.jpg" alt="The dining table and the galley, looking back towards the rear deck" width="1026" height="678" loading="lazy"></div></div>
+    </div>
+    <div class="deck-head reveal"><h3>On deck</h3><p class="muted">A covered rear deck with a table, and a shaded upper deck with loungers.</p></div>
+    <div class="shots">
+      <div class="shot tilt reveal"><div class="tilt-in"><img src="/assets/boat-deck-1.jpg" alt="The covered rear deck with a table, two chairs and a long white sofa" width="1025" height="564" loading="lazy"></div></div>
+      <div class="shot tilt reveal"><div class="tilt-in"><img src="/assets/boat-deck-2.jpg" alt="The rear deck table facing the water at sunset" width="1025" height="680" loading="lazy"></div></div>
+      <div class="shot tilt reveal"><div class="tilt-in"><img src="/assets/boat-deck-3.jpg" alt="The upper deck under its canopy, with loungers and seating, at sunset" width="1025" height="680" loading="lazy"></div></div>
+    </div>
 
     <div class="card host reveal" style="margin-top:44px">
       <img src="/assets/host-romain-daniellou.jpg" alt="Romain Daniellou" width="150" height="150" loading="lazy">

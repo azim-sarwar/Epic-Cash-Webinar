@@ -88,16 +88,21 @@ section{padding:72px 0;position:relative}
 
 /* ---------- Hero: the yacht floats, three rows of waves drift in front of it ---------- */
 .hero{padding:56px 0 130px;overflow:hidden;background:radial-gradient(1100px 520px at 78% 18%,rgba(246,212,113,.10),transparent 60%),linear-gradient(180deg,#06201a,var(--bg))}
-.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center}
+.hero-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:48px;align-items:center}
 .hero h1,.hero .lead,.hero .chips,.hero .cta-row{animation:rise .8s var(--ease) backwards}
 .hero .lead{animation-delay:.1s}.hero .chips{animation-delay:.2s}.hero .cta-row{animation-delay:.3s}
 .chips{display:flex;flex-wrap:wrap;gap:10px;list-style:none;padding:0;margin:22px 0 26px}
 .chips li{border:1px solid #33564a;background:rgba(10,31,25,.7);border-radius:999px;padding:7px 14px;font-size:.92rem;font-weight:600}
 .chips b{color:var(--gold)}
 .cta-row{display:flex;flex-wrap:wrap;gap:12px}
-.float{perspective:1100px;animation:rise .9s var(--ease) .25s backwards}
+/* On wide screens the photo runs out past the text column towards the edge of the window, so it carries as much weight as the headline */
+.float{position:relative;perspective:1100px;animation:rise .9s var(--ease) .25s backwards;margin-right:clamp(-240px,calc((var(--max) - 100vw) / 2 + 4px),0px);padding-bottom:56px}
 .float-in{border-radius:22px;overflow:hidden;border:1px solid rgba(246,212,113,.45);box-shadow:0 30px 70px rgba(0,0,0,.55);transform-origin:50% 100%;animation:bob 7s ease-in-out infinite}
-.float-in img{display:block;width:100%;height:auto;aspect-ratio:1061/708;object-fit:cover}
+.float-in img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;object-position:66% 50%}
+/* A second, smaller photo of the inside, overlapping the corner: two layers at different depths */
+.inset{position:absolute;left:-34px;bottom:0;width:42%;border-radius:16px;overflow:hidden;border:2px solid var(--gold);box-shadow:0 22px 44px rgba(0,0,0,.6);animation:bob2 7s ease-in-out infinite}
+.inset img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover}
+@keyframes bob2{0%,100%{transform:translateY(-6px) rotate(-3deg)}50%{transform:translateY(2px) rotate(-2deg)}}
 @keyframes bob{0%,100%{transform:translateY(0) rotate(-.7deg) rotateY(-5deg)}50%{transform:translateY(-10px) rotate(.7deg) rotateY(5deg)}}
 .sea{position:absolute;left:0;right:0;bottom:-1px;height:110px;pointer-events:none}
 .wave{position:absolute;left:0;bottom:0;width:200%;height:100%;animation:wave 22s linear infinite}
@@ -106,7 +111,7 @@ section{padding:72px 0;position:relative}
 .wave.w2{opacity:.6;animation-duration:27s;animation-direction:reverse;height:78%}
 .wave.w3{animation-duration:19s;height:54%}
 @keyframes wave{to{transform:translateX(-50%)}}
-.paused .wave,.paused .float-in,.paused .pass-in{animation-play-state:paused}
+.paused .wave,.paused .float-in,.paused .inset,.paused .pass-in{animation-play-state:paused}
 
 /* ---------- The three ideas: icons that draw themselves ---------- */
 /* The lines are picked by the class "ln", not by their pathLength attribute: Chrome does not redraw them reliably when picked by that attribute. */
@@ -236,6 +241,9 @@ main{overflow-x:clip}
 @media (max-width:900px){
   .hero-grid,.grid-2,.grid-3{grid-template-columns:1fr}
   .hero{padding:36px 0 110px}
+  .float{padding-bottom:40px}
+  .float-in img{aspect-ratio:1061/708}
+  .inset{left:12px;width:44%}
   section{padding:56px 0}
   .nav{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;gap:0;background:#04110e;border-bottom:1px solid var(--line);padding:6px 20px 14px}
   .nav.open{display:flex}
@@ -327,6 +335,7 @@ main{overflow-x:clip}
     </div>
     <div class="float" aria-hidden="true">
       <div class="float-in"><img src="/assets/boat-yacht-2.jpg" alt="" width="1061" height="708" fetchpriority="high"></div>
+      <div class="inset"><img src="/assets/boat-in-2.jpg" alt="" width="1026" height="681"></div>
     </div>
   </div>
   <!-- Three rows of waves at different speeds: the far row is slow and faint, the near row is faster and solid -->
